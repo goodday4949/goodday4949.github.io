@@ -58,7 +58,7 @@
   }
   img,svg{display:block;max-width:100%}
   a{color:inherit}
-  button,input,textarea{font:inherit;color:inherit}
+  button,input,select,textarea{font:inherit;color:inherit}
   h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
   ul,ol{padding:0;list-style:none}
   [hidden]{display:none !important}
@@ -79,6 +79,7 @@
     transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .1s ease;
   }
   .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.65;cursor:progress}
   .btn .ic{width:18px;height:18px}
   .btn-primary{background:var(--blue-600);color:#fff}
   .btn-primary:hover{background:var(--blue-700)}
@@ -238,11 +239,17 @@
   .field{margin-bottom:16px;min-width:0}
   .field label{display:block;font-size:14.5px;font-weight:700;color:var(--navy-800);margin-bottom:7px}
   .req{color:var(--blue-600);margin-left:2px}
-  .field input[type="text"],.field input[type="tel"],.field textarea{width:100%;height:50px;padding:0 14px;border:1px solid var(--slate-300);border-radius:10px;background:#fff;font-size:16px;color:var(--navy-900);transition:border-color .15s ease,box-shadow .15s ease}
+  .field input[type="text"],.field input[type="tel"],.field select,.field textarea{width:100%;height:50px;padding:0 14px;border:1px solid var(--slate-300);border-radius:10px;background:#fff;font-size:16px;color:var(--navy-900);transition:border-color .15s ease,box-shadow .15s ease}
+  .field select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:17px}
+  .field select:invalid,.field select.is-empty{color:var(--slate-400)}
+  .field select option{color:var(--navy-900)}
   .field textarea{height:auto;min-height:112px;padding:12px 14px;line-height:1.6;resize:vertical}
   .field input::placeholder,.field textarea::placeholder{color:var(--slate-400)}
-  .field input:focus,.field textarea:focus{outline:none;border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-  .field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--red-600);box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--red-600);box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+  .opt-head{margin:4px 0 14px;padding-top:18px;border-top:1px solid var(--slate-200);font-size:15px;font-weight:800;color:var(--navy-900);letter-spacing:-.01em}
+  .opt-head span{font-size:13.5px;font-weight:600;color:var(--slate-500);letter-spacing:0}
+  .consent strong{font-weight:700;color:var(--navy-900)}
   .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--slate-700);margin:4px 0 18px;cursor:pointer}
   .consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blue-600);cursor:pointer}
   .consent input[aria-invalid="true"]{outline:2px solid var(--red-600);outline-offset:2px}
@@ -633,35 +640,119 @@
         <div class="form-card">
           <form id="consultForm" novalidate>
             <div class="tabs" role="group" aria-label="접수 유형">
-              <button type="button" class="tab-btn" data-tab="sell" data-label="매도 접수" aria-pressed="false">매도 접수</button>
-              <button type="button" class="tab-btn" data-tab="buy" data-label="매수 상담" aria-pressed="true">매수 상담</button>
-              <button type="button" class="tab-btn" data-tab="commercial" data-label="상가 문의" aria-pressed="false">상가 문의</button>
+              <button type="button" class="tab-btn" data-tab="sell" data-label="매도·임대 접수" aria-pressed="false">매도·임대</button>
+              <button type="button" class="tab-btn" data-tab="buy" data-label="매수·임차 상담" aria-pressed="true">매수·임차</button>
+              <button type="button" class="tab-btn" data-tab="commercial" data-label="상가·건물 문의" aria-pressed="false">상가·건물</button>
             </div>
             <div class="form-grid">
               <div class="field">
-                <label for="uName">성함<span class="req" aria-hidden="true">*</span></label>
-                <input id="uName" name="name" type="text" autocomplete="name" placeholder="예: 홍길동" required aria-required="true">
+                <label for="uRequest">의뢰 구분<span class="req" aria-hidden="true">*</span></label>
+                <select id="uRequest" name="request" required aria-required="true"></select>
+              </div>
+              <div class="field">
+                <label for="uType">매물 유형<span class="req" aria-hidden="true">*</span></label>
+                <select id="uType" name="propertyType" required aria-required="true"></select>
+              </div>
+              <div class="field">
+                <label for="uArea" id="areaLabel">소재지 또는 희망 지역<span class="req" aria-hidden="true">*</span></label>
+                <input id="uArea" name="area" type="text" autocomplete="off" placeholder="예: 남양주시 별내동 / 별내자이더스타" required aria-required="true">
+              </div>
+              <div class="field">
+                <label for="uPrice">희망 가격·예산<span class="req" aria-hidden="true">*</span></label>
+                <input id="uPrice" name="price" type="text" autocomplete="off" placeholder="예) 12억 / 보증금 3억·월세 150" required aria-required="true">
+              </div>
+              <div class="field">
+                <label for="uName">성함 (선택)</label>
+                <input id="uName" name="name" type="text" autocomplete="name" placeholder="부르기 편한 성함">
               </div>
               <div class="field">
                 <label for="uPhone">연락처<span class="req" aria-hidden="true">*</span></label>
                 <input id="uPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" required aria-required="true">
               </div>
             </div>
-            <div class="field">
-              <label for="uArea" id="areaLabel">관심 지역 · 매물</label>
-              <input id="uArea" name="area" type="text" placeholder="예: 희망 지역, 단지명">
+            <p class="opt-head">추가 조건 <span>(선택 · 모르시면 비워 두셔도 됩니다)</span></p>
+            <div class="form-grid" id="resFields" data-group="residential">
+              <div class="field">
+                <label for="uUnit">동·호수 / 층 (선택)</label>
+                <input id="uUnit" type="text" autocomplete="off" placeholder="예) 301동 2901호 / 12층">
+              </div>
+              <div class="field">
+                <label for="uSize">전용면적·평수 (선택)</label>
+                <input id="uSize" type="text" autocomplete="off" placeholder="예) 전용 84㎡ (25평)">
+              </div>
+              <div class="field">
+                <label for="uOwnership">소유 형태 (선택)</label>
+                <select id="uOwnership">
+                  <option value="">선택 안 함</option>
+                  <option value="본인 소유">본인 소유</option>
+                  <option value="공동명의 (배우자·가족 포함)">공동명의 (배우자·가족 포함)</option>
+                  <option value="대리 접수 (위임장 받은 대리인)">대리 접수 (위임장 받은 대리인)</option>
+                  <option value="가족·타인 명의">가족·타인 명의</option>
+                  <option value="해당 없음 (매수·임차)">해당 없음 (매수·임차)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="uMoveIn">입주·잔금 가능 시기 (선택)</label>
+                <input id="uMoveIn" type="text" autocomplete="off" placeholder="예) 즉시 / 2개월 내">
+              </div>
+            </div>
+            <div class="form-grid" id="comFields" data-group="commercial" hidden>
+              <div class="field">
+                <label for="uUnitSize">층·호수 / 전용면적·평수 (선택)</label>
+                <input id="uUnitSize" type="text" autocomplete="off" placeholder="예) 1층 105호 / 전용 40㎡(12평)">
+              </div>
+              <div class="field">
+                <label for="uLease">현재 임차 현황 (선택)</label>
+                <select id="uLease">
+                  <option value="">선택 안 함</option>
+                  <option value="공실 (바로 입점 가능)">공실 (바로 입점 가능)</option>
+                  <option value="영업 중 (임차인 승계 조건)">영업 중 (임차인 승계 조건)</option>
+                  <option value="영업 중 (만기·명도 협의)">영업 중 (만기·명도 협의)</option>
+                  <option value="해당 없음 (매수·임차)">해당 없음 (매수·임차)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="uOwnershipCom">소유 형태 (선택)</label>
+                <select id="uOwnershipCom">
+                  <option value="">선택 안 함</option>
+                  <option value="본인 소유">본인 소유</option>
+                  <option value="공동명의 (배우자·가족 포함)">공동명의 (배우자·가족 포함)</option>
+                  <option value="대리 접수 (위임장 받은 대리인)">대리 접수 (위임장 받은 대리인)</option>
+                  <option value="현재 임차인 (양도양수)">현재 임차인 (양도양수)</option>
+                  <option value="해당 없음 (매수·임차)">해당 없음 (매수·임차)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="uBiz">현재 업종·권리금·잔여 기간 (선택)</label>
+                <input id="uBiz" type="text" autocomplete="off" placeholder="예) 카페 프랜차이즈 / 권리금 3,000만 / 2028.08 만기">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="uLoan">담보대출 유무 (선택)</label>
+                <input id="uLoan" type="text" autocomplete="off" placeholder="예) 없음 / 2억 3천 정도">
+              </div>
+              <div class="field">
+                <label for="uContact">선호 연락 방법 (선택)</label>
+                <select id="uContact">
+                  <option value="">선택 안 함</option>
+                  <option value="전화">전화</option>
+                  <option value="문자">문자</option>
+                  <option value="카카오톡">카카오톡</option>
+                </select>
+              </div>
             </div>
             <div class="field">
-              <label for="uMemo">상세 내용</label>
-              <textarea id="uMemo" name="memo" rows="3" placeholder="예산, 희망 면적, 입주 시기, 대출 필요 여부 등을 적어주세요."></textarea>
+              <label for="uMemo" id="memoLabel">특이사항 (선택)</label>
+              <textarea id="uMemo" name="memo" rows="3" placeholder="급매 사유, 원하는 조건, 궁금한 점 등을 적어 주세요. 없으면 비워 두셔도 됩니다."></textarea>
             </div>
             <label class="consent" for="uAgree">
               <input id="uAgree" name="agree" type="checkbox" required aria-required="true">
-              <span>상담을 위해 성함·연락처 등 입력하신 정보를 수집·이용하는 데 동의합니다.</span>
+              <span><strong>개인정보 수집·이용 동의 (필수)</strong><br>연락처·성함·의뢰 내용을 의뢰 검토 및 중개 상담 목적으로 수집·이용하며, 상담 종료 후 3개월 내 파기합니다. 동의를 거부하시면 접수가 제한됩니다.</span>
             </label>
             <p class="form-error" id="formError" role="alert" hidden></p>
-            <button type="submit" class="btn btn-primary btn-block">상담 접수하기 <svg class="ic" aria-hidden="true"><use href="#ic-send"></use></svg></button>
-            <p class="form-note">※ 이 페이지는 샘플 미리보기입니다. 접수 내용은 실제로 전송되지 않습니다.</p>
+            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">상담 접수하기 <svg class="ic" aria-hidden="true"><use href="#ic-send"></use></svg></button>
+            <p class="form-note">접수하신 내용은 담당 공인중개사에게 즉시 전달됩니다. 급한 문의는 <a href="tel:01026668249">010-2666-8249</a>로 전화 주세요.</p>
           </form>
           <div class="success" id="successPanel" hidden>
             <svg class="ic success-icon" aria-hidden="true"><use href="#ic-check-circle"></use></svg>
@@ -892,52 +983,163 @@
   renderCalc();
 
   /* ---------- Consult form ---------- */
-  var TABS = {
-    sell: {
-      label: '매도 접수',
-      areaLabel: '매물 소재지 · 단지명',
-      areaPlace: '예: 아파트 단지명·동·호수 또는 상가 주소',
-      memoPlace: '매도 희망 시기, 희망 가격, 현재 임대차 여부 등을 적어주세요.'
-    },
-    buy: {
-      label: '매수 상담',
-      areaLabel: '관심 지역 · 매물',
-      areaPlace: '예: 희망 지역, 단지명',
-      memoPlace: '예산, 희망 면적, 입주 시기, 대출 필요 여부 등을 적어주세요.'
+  var FORM_ENDPOINTS = {
+    residential: {
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSfv6Kd5WitS8SDqXOQGyR4yXAjtNIK0rYPbuMAHFqoMl0m4YQ/formResponse',
+      entries: {
+        request: 'entry.1400478254',
+        propertyType: 'entry.1857627848',
+        location: 'entry.1238052515',
+        price: 'entry.1292863623',
+        unit: 'entry.848158906',
+        areaSize: 'entry.851106410',
+        ownership: 'entry.1272366672',
+        loan: 'entry.1575663583',
+        moveIn: 'entry.987390563',
+        memo: 'entry.1844704669',
+        name: 'entry.2047357171',
+        phone: 'entry.654724970',
+        contact: 'entry.1919182695',
+        consent: 'entry.1659465519'
+      }
     },
     commercial: {
-      label: '상가 문의',
-      areaLabel: '상가 위치 · 상권',
-      areaPlace: '예: 상권 위치, 건물명',
-      memoPlace: '관심 업종, 희망 면적, 예산, 임대 여부 등을 적어주세요.'
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSdfT-SLEH-bhzGJXpkAWtDRnSBtHwDUeoFEIDt94wl_q2CUvA/formResponse',
+      entries: {
+        request: 'entry.589076005',
+        propertyType: 'entry.972726185',
+        location: 'entry.1426994695',
+        price: 'entry.1006577587',
+        unitSize: 'entry.750302482',
+        ownership: 'entry.1406773508',
+        loan: 'entry.45064727',
+        lease: 'entry.1060105964',
+        biz: 'entry.1712316126',
+        memo: 'entry.1214439609',
+        name: 'entry.1311246860',
+        phone: 'entry.1481580131',
+        contact: 'entry.1695894111',
+        consent: 'entry.1232229485'
+      }
+    }
+  };
+  var RES_TYPES = ['아파트', '주거용 오피스텔', '빌라·다세대·단독주택'];
+  var TABS = {
+    sell: {
+      label: '매도·임대 접수',
+      form: 'residential',
+      requests: ['매도 — 집을 팔고 싶어요', '임대 — 집을 빌려주고 싶어요'],
+      types: RES_TYPES.slice(),
+      areaLabel: '소재지 또는 희망 지역',
+      areaPlace: '예: 남양주시 별내동 / 별내자이더스타',
+      pricePlace: '예) 12억 / 보증금 3억·월세 150',
+      memoLabel: '특이사항 (선택)',
+      memoPlace: '급매 사유, 원하는 조건, 궁금한 점 등을 적어 주세요. 없으면 비워 두셔도 됩니다.'
+    },
+    buy: {
+      label: '매수·임차 상담',
+      form: 'residential',
+      requests: ['매수 — 집을 사고 싶어요', '임차 — 집에 살고 싶어요'],
+      types: RES_TYPES.concat(['상관없음 (매수·임차)']),
+      areaLabel: '소재지 또는 희망 지역',
+      areaPlace: '예: 별내동 / 다산동 · 관심 단지명',
+      pricePlace: '예) 예산 12억 / 전세 4억 / 보증금 3억·월세 150',
+      memoLabel: '특이사항 (선택)',
+      memoPlace: '희망 면적, 입주 시기, 대출 필요 여부, 궁금한 점 등을 적어 주세요.'
+    },
+    commercial: {
+      label: '상가·건물 문의',
+      form: 'commercial',
+      requests: [
+        '매도 — 상가·건물을 팔고 싶어요',
+        '임대 — 상가·사무실을 빌려주고 싶어요',
+        '매수 — 상가·건물을 사고 싶어요',
+        '임차 — 상가·사무실을 구하고 싶어요',
+        '양도양수 — 가게(권리금)를 넘기거나 구해요'
+      ],
+      types: [
+        '구분상가 (단지 내·역세권·주상복합 상가)',
+        '통상가·꼬마빌딩 (근린생활시설)',
+        '사무실·지식산업센터',
+        '기타·상관없음 (매수·임차)'
+      ],
+      areaLabel: '소재지 또는 희망 상권',
+      areaPlace: '예: 남양주시 별내동 123-4 OO프라자 / 별내역 일대',
+      pricePlace: '예) 6억 8천 / 보증금 5,000·월세 280',
+      memoLabel: '입주·거래 시기 및 특이사항 (선택)',
+      memoPlace: '희망 입주·거래 시기, 목표 수익률, 렌트프리 협의, 급매 사유 등을 적어 주세요.'
     }
   };
   var activeTab = 'buy';
+  var submitting = false;
   var form = document.getElementById('consultForm');
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var requestSel = document.getElementById('uRequest');
+  var typeSel = document.getElementById('uType');
   var areaLabel = document.getElementById('areaLabel');
   var areaInput = document.getElementById('uArea');
+  var priceInput = document.getElementById('uPrice');
   var memoInput = document.getElementById('uMemo');
+  var memoLabel = document.getElementById('memoLabel');
   var nameInput = document.getElementById('uName');
   var phoneInput = document.getElementById('uPhone');
   var agreeInput = document.getElementById('uAgree');
+  var resFields = document.getElementById('resFields');
+  var comFields = document.getElementById('comFields');
+  var unitInput = document.getElementById('uUnit');
+  var sizeInput = document.getElementById('uSize');
+  var moveInInput = document.getElementById('uMoveIn');
+  var ownershipRes = document.getElementById('uOwnership');
+  var unitSizeInput = document.getElementById('uUnitSize');
+  var leaseSel = document.getElementById('uLease');
+  var bizInput = document.getElementById('uBiz');
+  var ownershipCom = document.getElementById('uOwnershipCom');
+  var loanInput = document.getElementById('uLoan');
+  var contactSel = document.getElementById('uContact');
+  var submitBtn = document.getElementById('submitBtn');
   var formError = document.getElementById('formError');
   var successPanel = document.getElementById('successPanel');
   var successTitle = document.getElementById('successTitle');
   var successDesc = document.getElementById('successDesc');
   var successSummary = document.getElementById('successSummary');
   var resetFormBtn = document.getElementById('resetFormBtn');
+  var requiredFields = [requestSel, typeSel, areaInput, priceInput, phoneInput, agreeInput];
 
+  function setOptions(sel, options, placeholder) {
+    sel.innerHTML = '';
+    if (placeholder) {
+      var ph = document.createElement('option');
+      ph.value = '';
+      ph.textContent = placeholder;
+      sel.appendChild(ph);
+    }
+    options.forEach(function (label) {
+      var opt = document.createElement('option');
+      opt.value = label;
+      opt.textContent = label;
+      sel.appendChild(opt);
+    });
+  }
   function applyTab(id) {
     activeTab = id;
     var t = TABS[id];
     tabBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === id)); });
+    setOptions(requestSel, t.requests, null);
+    setOptions(typeSel, t.types, '선택해 주세요');
     areaLabel.textContent = t.areaLabel;
     areaInput.placeholder = t.areaPlace;
+    priceInput.placeholder = t.pricePlace;
+    memoLabel.textContent = t.memoLabel;
     memoInput.placeholder = t.memoPlace;
+    resFields.hidden = t.form !== 'residential';
+    comFields.hidden = t.form !== 'commercial';
+    clearError();
   }
   tabBtns.forEach(function (b) {
-    b.addEventListener('click', function () { applyTab(b.getAttribute('data-tab')); });
+    b.addEventListener('click', function () {
+      if (submitting) return;
+      applyTab(b.getAttribute('data-tab'));
+    });
   });
   applyTab(activeTab);
 
@@ -958,16 +1160,15 @@
   function clearError() {
     formError.hidden = true;
     formError.textContent = '';
-    [nameInput, phoneInput, agreeInput].forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    requiredFields.forEach(function (el) { el.removeAttribute('aria-invalid'); });
   }
-  [nameInput, phoneInput, agreeInput].forEach(function (el) {
-    el.addEventListener('input', function () {
+  requiredFields.forEach(function (el) {
+    function onChange() {
       el.removeAttribute('aria-invalid');
       if (!formError.hidden) clearError();
-    });
-    el.addEventListener('change', function () {
-      if (el === agreeInput) { el.removeAttribute('aria-invalid'); if (!formError.hidden) clearError(); }
-    });
+    }
+    el.addEventListener('input', onChange);
+    el.addEventListener('change', onChange);
   });
   function addSummaryRow(dtText, ddText) {
     var row = document.createElement('div');
@@ -979,16 +1180,82 @@
     row.appendChild(dd);
     successSummary.appendChild(row);
   }
+  function showSuccess(data) {
+    submitting = false;
+    submitBtn.disabled = false;
+    submitBtn.removeAttribute('aria-busy');
+    successTitle.textContent = data.name ? data.name + '님, 접수가 완료되었습니다.' : '접수가 완료되었습니다.';
+    successDesc.textContent = '[' + data.label + '] 내용을 확인한 뒤 공인중개사가 연락드립니다. 급한 문의는 010-2666-8249로 전화 주세요.';
+    successSummary.innerHTML = '';
+    addSummaryRow('접수 유형', data.label);
+    data.rows.forEach(function (pair) { if (pair[1]) addSummaryRow(pair[0], pair[1]); });
+    if (data.name) addSummaryRow('성함', data.name);
+    addSummaryRow('연락처', data.phone);
+    if (data.memo) addSummaryRow(data.isRes ? '특이사항' : '입주·거래 시기 및 특이사항', data.memo);
+    form.hidden = true;
+    successPanel.hidden = false;
+    successTitle.focus({ preventScroll: true });
+  }
+  function sendLead(kind, data) {
+    var cfg = FORM_ENDPOINTS[kind];
+    var params = new URLSearchParams();
+    function add(key, value) {
+      if (value === undefined || value === null) return;
+      var v = String(value).trim();
+      if (v !== '' && cfg.entries[key]) params.append(cfg.entries[key], v);
+    }
+    add('request', data.request);
+    add('propertyType', data.propertyType);
+    add('location', data.area);
+    add('price', data.price);
+    add('name', data.name);
+    add('phone', data.phoneDigits);
+    add('loan', data.loan);
+    add('contact', data.contact);
+    add('memo', data.memo);
+    add('consent', '동의합니다');
+    if (kind === 'residential') {
+      add('unit', data.unit);
+      add('areaSize', data.size);
+      add('ownership', data.ownership);
+      add('moveIn', data.moveIn);
+    } else {
+      add('unitSize', data.unitSize);
+      add('lease', data.lease);
+      add('biz', data.biz);
+      add('ownership', data.ownership);
+    }
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.setAttribute('aria-busy', 'true');
+    fetch(cfg.url, { method: 'POST', mode: 'no-cors', body: params })
+      .then(function () { showSuccess(data); })
+      .catch(function () {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-busy');
+        showError('전송에 실패했습니다. 잠시 후 다시 시도하시거나 010-2666-8249로 전화 주세요.');
+      });
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (submitting) return;
     clearError();
-    var name = nameInput.value.trim();
-    var phoneDigits = phoneInput.value.replace(/[^0-9]/g, '');
+    var t = TABS[activeTab];
+    var request = requestSel.value;
+    var ptype = typeSel.value;
     var area = areaInput.value.trim();
+    var price = priceInput.value.trim();
+    var name = nameInput.value.trim();
+    var phoneRaw = phoneInput.value.trim();
+    var phoneDigits = phoneRaw.replace(/[^0-9]/g, '');
     var memo = memoInput.value.trim();
     var bad = null;
 
-    if (!name) { bad = { el: nameInput, msg: '성함을 입력해 주세요.' }; }
+    if (!request) { bad = { el: requestSel, msg: '의뢰 구분을 선택해 주세요.' }; }
+    else if (!ptype) { bad = { el: typeSel, msg: '매물 유형을 선택해 주세요.' }; }
+    else if (!area) { bad = { el: areaInput, msg: (t.form === 'commercial' ? '소재지 또는 희망 상권을' : '소재지 또는 희망 지역을') + ' 입력해 주세요.' }; }
+    else if (!price) { bad = { el: priceInput, msg: '희망 가격·예산을 입력해 주세요.' }; }
     else if (phoneDigits.length < 9 || phoneDigits.length > 11) { bad = { el: phoneInput, msg: '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)' }; }
     else if (!agreeInput.checked) { bad = { el: agreeInput, msg: '개인정보 수집·이용에 동의해 주세요.' }; }
 
@@ -999,21 +1266,59 @@
       return;
     }
 
-    var t = TABS[activeTab];
-    successTitle.textContent = name + '님, 접수가 완료되었습니다.';
-    successDesc.textContent = '[' + t.label + '] 내용을 확인한 뒤 공인중개사가 연락드립니다. 급한 문의는 010-2666-8249로 전화 주세요.';
-    successSummary.innerHTML = '';
-    addSummaryRow('접수 유형', t.label);
-    addSummaryRow('성함', name);
-    addSummaryRow('연락처', phoneInput.value.trim());
-    if (area) addSummaryRow(t.areaLabel, area);
-    if (memo) addSummaryRow('상세 내용', memo);
-
-    form.hidden = true;
-    successPanel.hidden = false;
-    successTitle.focus({ preventScroll: true });
+    var isRes = t.form === 'residential';
+    var data = {
+      isRes: isRes,
+      label: t.label,
+      request: request,
+      propertyType: ptype,
+      area: area,
+      price: price,
+      name: name,
+      phone: phoneRaw,
+      phoneDigits: phoneDigits,
+      memo: memo,
+      loan: loanInput.value.trim(),
+      contact: contactSel.value
+    };
+    if (isRes) {
+      data.unit = unitInput.value.trim();
+      data.size = sizeInput.value.trim();
+      data.ownership = ownershipRes.value;
+      data.moveIn = moveInInput.value.trim();
+      data.rows = [
+        ['의뢰 구분', request],
+        ['매물 유형', ptype],
+        ['소재지·희망 지역', area],
+        ['희망 가격·예산', price],
+        ['동·호수 / 층', data.unit],
+        ['전용면적·평수', data.size],
+        ['소유 형태', data.ownership],
+        ['입주·잔금 가능 시기', data.moveIn]
+      ];
+    } else {
+      data.unitSize = unitSizeInput.value.trim();
+      data.lease = leaseSel.value;
+      data.biz = bizInput.value.trim();
+      data.ownership = ownershipCom.value;
+      data.rows = [
+        ['의뢰 구분', request],
+        ['매물 유형', ptype],
+        ['소재지·희망 상권', area],
+        ['희망 가격·예산', price],
+        ['층·호수 / 전용면적·평수', data.unitSize],
+        ['현재 임차 현황', data.lease],
+        ['현재 업종·권리금·잔여 기간', data.biz],
+        ['소유 형태', data.ownership]
+      ];
+    }
+    data.rows.push(['담보대출 유무', data.loan], ['선호 연락 방법', data.contact]);
+    sendLead(t.form, data);
   });
   resetFormBtn.addEventListener('click', function () {
+    submitting = false;
+    submitBtn.disabled = false;
+    submitBtn.removeAttribute('aria-busy');
     form.reset();
     clearError();
     applyTab(activeTab);
