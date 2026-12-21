@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0F172A">
+<meta name="description" content="eXp Korea 소속 공인중개사 한상우. 실거래 데이터 분석 · 주거·상업용 부동산 중개.">
+<title>이엑스피코리아 | 공인중개사 한상우</title>
+<style>
+  :root{
+    --navy-950:#0B1220;
+    --navy-900:#0F172A;
+    --navy-800:#1E293B;
+    --slate-700:#334155;
+    --slate-600:#475569;
+    --slate-500:#64748B;
+    --slate-400:#94A3B8;
+    --slate-300:#CBD5E1;
+    --slate-200:#E2E8F0;
+    --slate-100:#F1F5F9;
+    --slate-50:#F8FAFC;
+    --white:#FFFFFF;
+    --blue-700:#1D4ED8;
+    --blue-600:#2563EB;
+    --blue-500:#3B82F6;
+    --blue-400:#60A5FA;
+    --blue-300:#93C5FD;
+    --blue-100:#DBEAFE;
+    --blue-50:#EFF6FF;
+    --amber-600:#D97706;
+    --amber-400:#FBBF24;
+    --amber-50:#FFFBEB;
+    --green-600:#15803D;
+    --green-50:#F0FDF4;
+    --red-600:#DC2626;
+    --red-50:#FEF2F2;
+    --radius-lg:18px;
+    --radius-md:14px;
+    --radius-sm:10px;
+    --shadow-sm:0 1px 2px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.06);
+    --shadow-md:0 12px 32px rgba(15,23,42,.08);
+    --navy-logo:#0C1B3A;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    color:var(--navy-900);
+    background:var(--white);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    color-scheme:light;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  button,input,textarea{font:inherit;color:inherit}
+  h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+  [hidden]{display:none !important}
+  section{scroll-margin-top:84px}
+  .container{width:min(1200px, 100% - 48px);margin-inline:auto}
+  .ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  :focus-visible{outline:2px solid var(--blue-500);outline-offset:2px}
+  .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--blue-600);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+  .skip:focus{left:16px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:0 24px;border-radius:12px;border:1px solid transparent;
+    font-size:16px;font-weight:700;letter-spacing:-.01em;text-decoration:none;cursor:pointer;
+    white-space:nowrap;
+    transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .1s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn .ic{width:18px;height:18px}
+  .btn-primary{background:var(--blue-600);color:#fff}
+  .btn-primary:hover{background:var(--blue-700)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.30)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55)}
+  .btn-outline{background:#fff;color:var(--navy-900);border-color:var(--slate-300)}
+  .btn-outline:hover{border-color:var(--navy-900)}
+  .btn-block{width:100%}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);border-bottom:1px solid var(--slate-200);transition:box-shadow .2s ease}
+  .site-header.scrolled{box-shadow:0 4px 20px rgba(15,23,42,.07)}
+  .header-inner{display:flex;align-items:center;gap:28px;height:72px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none;min-width:0}
+  .brand-logo{width:72px;height:auto;flex:none;color:var(--navy-logo)}
+  .brand-line{width:1px;height:26px;background:var(--slate-300);flex:none}
+  .brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .brand-text strong{font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--navy-900);white-space:nowrap}
+  .brand-text span{font-size:12px;font-weight:600;color:var(--slate-500);letter-spacing:.02em;white-space:nowrap}
+  .main-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .main-nav a{padding:10px 14px;border-radius:8px;font-size:15px;font-weight:600;color:var(--slate-700);text-decoration:none;white-space:nowrap;transition:color .15s ease,background-color .15s ease}
+  .main-nav a:hover{color:var(--blue-600);background:var(--blue-50)}
+  .header-phone{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--slate-300);font-size:15px;font-weight:700;color:var(--navy-900);text-decoration:none;white-space:nowrap;transition:border-color .15s ease,background-color .15s ease,color .15s ease}
+  .header-phone:hover{border-color:var(--blue-600);background:var(--blue-600);color:#fff}
+  .header-phone .ic{width:17px;height:17px;color:var(--blue-600)}
+  .header-phone:hover .ic{color:#fff}
+  .menu-btn{
+    display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    width:44px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;flex:none;
+  }
+  .menu-btn:hover{background:var(--slate-100)}
+  .menu-btn span{display:block;width:21px;height:2px;border-radius:2px;background:var(--navy-900);transition:transform .2s ease,opacity .2s ease}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--slate-200);box-shadow:0 18px 36px rgba(15,23,42,.12);padding:8px 20px 20px}
+  .mobile-nav a.m-link{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 4px;border-bottom:1px solid var(--slate-100);font-size:16px;font-weight:700;color:var(--navy-900);text-decoration:none}
+  .mobile-nav a.m-link .ic{width:18px;height:18px;color:var(--slate-400)}
+  .mobile-nav-cta{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .mobile-nav-cta .btn{width:100%}
+
+  /* Hero */
+  .hero{position:relative;background:var(--navy-900);color:#fff;overflow:hidden;isolation:isolate}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-2;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:56px 56px;background-position:center top;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-12%;top:-35%;width:70%;height:130%;z-index:-1;pointer-events:none;
+    background:radial-gradient(closest-side, rgba(37,99,235,.34), transparent 72%);
+  }
+  .hero-inner{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;align-items:center;padding:88px 0 96px}
+  .hero-kicker{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--blue-300);letter-spacing:.01em;margin-bottom:18px}
+  .hero-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue-400);flex:none}
+  .hero h1{font-size:clamp(34px, 4.2vw, 56px);line-height:1.22;font-weight:800;letter-spacing:-.035em;margin-bottom:22px}
+  .hero h1 .hl{color:var(--amber-400)}
+  .hero-lead{font-size:clamp(17px, 1.5vw, 20px);font-weight:700;color:#E2E8F0;letter-spacing:-.01em;margin-bottom:12px}
+  .hero-desc{font-size:16.5px;line-height:1.78;color:var(--slate-300);max-width:540px;margin-bottom:32px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .trust-head{font-size:14px;font-weight:600;color:var(--slate-400);margin-bottom:14px}
+  .trust-list{display:flex;flex-direction:column;gap:12px}
+  .trust-card{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10)}
+  .trust-card .ic{width:26px;height:26px;color:var(--blue-400);margin-top:2px;stroke-width:1.7}
+  .trust-card .ic.is-amber{color:var(--amber-600)}
+  .trust-card h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px;color:#fff}
+  .trust-card p{font-size:14.5px;line-height:1.6;color:var(--slate-300)}
+
+  /* Section basics */
+  .section{padding:96px 0}
+  .section-alt{background:var(--slate-50)}
+  .sec-head{max-width:740px;margin-bottom:44px}
+  .eyebrow{font-size:15px;font-weight:700;color:var(--blue-600);letter-spacing:.01em;margin-bottom:10px}
+  .sec-title{font-size:clamp(26px, 3vw, 38px);line-height:1.3;font-weight:800;letter-spacing:-.03em;color:var(--navy-900)}
+  .sec-sub{margin-top:12px;font-size:17px;line-height:1.7;color:var(--slate-600)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:start}
+  .about-copy p{font-size:17px;line-height:1.82;color:var(--slate-700)}
+  .about-copy p + p{margin-top:16px}
+  .about-copy strong{color:var(--navy-900);font-weight:700}
+  .about-sign{margin-top:26px;padding-top:20px;border-top:1px solid var(--slate-200);font-size:15px;color:var(--slate-600)}
+  .about-sign strong{color:var(--navy-900);font-weight:700}
+  .principles{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:26px 28px 10px}
+  .principles > h3{font-size:16px;font-weight:800;color:var(--navy-900);letter-spacing:-.01em;margin-bottom:4px}
+  .principle{display:flex;gap:14px;padding:18px 0;border-top:1px solid var(--slate-200)}
+  .principles > h3 + .principle{border-top:0}
+  .principle .ic{width:22px;height:22px;color:var(--blue-600);margin-top:2px}
+  .principle strong{display:block;font-size:16px;font-weight:700;margin-bottom:3px}
+  .principle p{font-size:14.5px;line-height:1.65;color:var(--slate-600)}
+
+  /* Services */
+  .services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .svc-card{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:30px 28px;display:flex;flex-direction:column;transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease}
+  .svc-card:hover{border-color:var(--slate-300);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+  .svc-icon{width:30px;height:30px;color:var(--blue-600);margin-bottom:18px;stroke-width:1.7}
+  .svc-card h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  .svc-card > p{font-size:15.5px;line-height:1.7;color:var(--slate-600);margin-bottom:20px}
+  .svc-list{margin-top:auto;border-top:1px solid var(--slate-200);padding-top:16px;display:flex;flex-direction:column;gap:9px}
+  .svc-list li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;color:var(--slate-700);line-height:1.5}
+  .svc-list .ic{width:16px;height:16px;color:var(--blue-600);margin-top:3px;stroke-width:2.4}
+
+  /* Report */
+  .report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .report-card{display:flex;flex-direction:column;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:26px 26px 24px;text-decoration:none;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease,background-color .2s ease}
+  a.report-card:hover{background:#fff;border-color:var(--slate-300);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+  .report-tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--blue-700);background:var(--blue-50);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+  .report-card h3{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  .report-card p{font-size:15px;line-height:1.7;color:var(--slate-600);margin-bottom:18px}
+  .report-link{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;color:var(--blue-600);text-decoration:none;overflow-wrap:anywhere}
+  a.report-card .report-link:hover{text-decoration:underline}
+  .report-link .ic{width:16px;height:16px;flex:none}
+
+  /* Calculator */
+  .calc-wrap{margin-top:64px;padding-top:56px;border-top:1px solid var(--slate-200)}
+  .calc-head{margin-bottom:28px}
+  .calc-head h3{font-size:clamp(22px, 2.4vw, 30px);font-weight:800;letter-spacing:-.025em}
+  .calc-head p{margin-top:8px;font-size:16px;line-height:1.7;color:var(--slate-600);max-width:660px}
+  .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+  .calc-input{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:28px}
+  .field-label{display:block;font-size:14.5px;font-weight:700;color:var(--navy-800);margin-bottom:8px}
+  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:5px;margin-bottom:24px}
+  .seg-btn{min-height:46px;padding:0 6px;border:0;border-radius:9px;background:transparent;font-size:15px;font-weight:700;color:var(--slate-600);cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+  .seg-btn:hover{color:var(--navy-900)}
+  .seg-btn[aria-pressed="true"]{background:var(--navy-900);color:#fff;box-shadow:var(--shadow-sm)}
+  .amount-wrap{position:relative}
+  .amount-wrap input{width:100%;height:56px;padding:0 64px 0 18px;border:1px solid var(--slate-300);border-radius:12px;background:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em;text-align:right;font-variant-numeric:tabular-nums;color:var(--navy-900)}
+  .amount-wrap input:focus{outline:none;border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .amount-unit{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:700;color:var(--slate-500);pointer-events:none}
+  .amount-read{margin-top:8px;font-size:15px;font-weight:700;color:var(--blue-700);min-height:24px}
+  .amount-read.is-empty{color:var(--slate-500);font-weight:600}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .preset{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--slate-300);background:#fff;font-size:14px;font-weight:700;color:var(--slate-700);cursor:pointer;transition:border-color .15s ease,color .15s ease,background-color .15s ease}
+  .preset:hover{border-color:var(--blue-500);color:var(--blue-700)}
+  .preset[aria-pressed="true"]{border-color:var(--blue-600);color:var(--blue-700);background:var(--blue-50)}
+  .calc-tip{margin-top:22px;font-size:14px;line-height:1.65;color:var(--slate-600)}
+  .calc-result{background:var(--navy-900);color:#fff;border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .calc-result::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(closest-side, rgba(37,99,235,.35), transparent 72%);pointer-events:none}
+  .calc-scope{font-size:14.5px;font-weight:600;color:var(--blue-300);margin-bottom:14px;position:relative}
+  .calc-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.12);position:relative}
+  .calc-row .label{font-size:16.5px;font-weight:700;color:#E2E8F0}
+  .calc-row .sub{display:block;margin-top:4px;font-size:13.5px;font-weight:500;color:var(--slate-400);line-height:1.5}
+  .calc-row .val{font-size:clamp(22px, 2.3vw, 28px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .calc-total{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.08);position:relative}
+  .calc-total span{font-size:15px;font-weight:700;color:var(--slate-300)}
+  .calc-total strong{font-size:clamp(20px, 2vw, 24px);font-weight:800;color:var(--amber-400);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .calc-note{margin-top:18px;font-size:13px;line-height:1.65;color:var(--slate-400);position:relative}
+
+  /* Consult */
+  .consult-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px;align-items:start}
+  .form-card{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow-sm)}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--slate-100);border-radius:12px;padding:4px;margin-bottom:24px}
+  .tab-btn{min-height:46px;padding:0 6px;border:0;border-radius:9px;background:transparent;font-size:15px;font-weight:700;color:var(--slate-600);cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+  .tab-btn:hover{color:var(--navy-900)}
+  .tab-btn[aria-pressed="true"]{background:#fff;color:var(--blue-700);box-shadow:var(--shadow-sm)}
+  .form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .field{margin-bottom:16px;min-width:0}
+  .field label{display:block;font-size:14.5px;font-weight:700;color:var(--navy-800);margin-bottom:7px}
+  .req{color:var(--blue-600);margin-left:2px}
+  .field input[type="text"],.field input[type="tel"],.field textarea{width:100%;height:50px;padding:0 14px;border:1px solid var(--slate-300);border-radius:10px;background:#fff;font-size:16px;color:var(--navy-900);transition:border-color .15s ease,box-shadow .15s ease}
+  .field textarea{height:auto;min-height:112px;padding:12px 14px;line-height:1.6;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:var(--slate-400)}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--red-600);box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--slate-700);margin:4px 0 18px;cursor:pointer}
+  .consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blue-600);cursor:pointer}
+  .consent input[aria-invalid="true"]{outline:2px solid var(--red-600);outline-offset:2px}
+  .form-error{display:flex;gap:8px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--red-50);color:var(--red-600);font-size:14.5px;font-weight:600;margin-bottom:14px}
+  .form-error .ic{width:18px;height:18px}
+  .form-note{margin-top:14px;font-size:13px;line-height:1.6;color:var(--slate-500)}
+  .success{padding:6px 0 2px}
+  .success-icon{width:54px;height:54px;color:var(--green-600);margin-bottom:16px;stroke-width:1.8}
+  .success h3{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+  .success > p{font-size:15.5px;line-height:1.7;color:var(--slate-600)}
+  .success-summary{margin:20px 0 22px;border:1px solid var(--slate-200);border-radius:12px;overflow:hidden}
+  .success-summary div{display:flex;gap:16px;padding:11px 16px;font-size:14.5px;border-top:1px solid var(--slate-200)}
+  .success-summary div:first-child{border-top:0}
+  .success-summary dt{flex:0 0 110px;font-weight:700;color:var(--slate-600)}
+  .success-summary dd{margin:0;color:var(--navy-900);min-width:0;overflow-wrap:anywhere;white-space:pre-line}
+  .success-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .contact-card{background:var(--navy-900);color:#fff;border-radius:var(--radius-lg);padding:30px;position:relative;overflow:hidden}
+  .contact-card::after{content:"";position:absolute;right:-80px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side, rgba(37,99,235,.30), transparent 72%);pointer-events:none}
+  .contact-card .eyebrow{color:var(--blue-300);position:relative}
+  .contact-phone{display:inline-flex;align-items:center;gap:10px;font-size:clamp(24px, 2.4vw, 30px);font-weight:800;letter-spacing:-.01em;text-decoration:none;color:#fff;margin:4px 0 4px;position:relative}
+  .contact-phone .ic{width:24px;height:24px;color:var(--amber-400)}
+  .contact-who{font-size:15px;color:var(--slate-300);position:relative}
+  .contact-div{height:1px;background:rgba(255,255,255,.12);margin:22px 0 6px;position:relative}
+  .contact-links{position:relative}
+  .contact-links a{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;color:#E2E8F0;font-size:15px;font-weight:600}
+  .contact-links a:last-child{border-bottom:0}
+  .contact-links a:hover{color:#fff}
+  .contact-links .ic{width:20px;height:20px;color:var(--blue-300)}
+  .contact-links .meta{display:block;font-size:13px;font-weight:500;color:var(--slate-400);margin-top:1px;overflow-wrap:anywhere}
+  .contact-links .go{margin-left:auto;width:16px;height:16px;color:var(--slate-500);flex:none}
+  .contact-note{margin-top:12px;font-size:13.5px;line-height:1.65;color:var(--slate-400);position:relative}
+
+  /* Footer */
+  .site-footer{background:var(--navy-950);color:var(--slate-300);padding:44px 0 40px}
+  .footer-top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer-brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .footer-brand .brand-logo{width:68px;color:#fff}
+  .footer-brand .brand-line{background:rgba(255,255,255,.25)}
+  .footer-brand strong{color:#fff}
+  .footer-brand span{color:var(--slate-400)}
+  .footer-links{display:flex;gap:4px;flex-wrap:wrap}
+  .footer-links a{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--slate-300)}
+  .footer-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .footer-links .ic{width:17px;height:17px;color:var(--blue-300)}
+  .footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;font-size:14px;color:var(--slate-400)}
+  .footer-bottom a{color:var(--slate-300);text-decoration:none;font-weight:600}
+  .footer-bottom a:hover{color:#fff}
+
+  /* Mobile bottom bar */
+  .bottom-bar{display:none}
+
+  /* Responsive */
+  @media (max-width: 980px){
+    .hero-inner{grid-template-columns:minmax(0,1fr);gap:40px;padding:56px 0 64px}
+    .about-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+    .services-grid{grid-template-columns:minmax(0,1fr)}
+    .report-grid{grid-template-columns:minmax(0,1fr)}
+    .calc-grid{grid-template-columns:minmax(0,1fr)}
+    .consult-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width: 920px){
+    .main-nav,.header-phone{display:none}
+    .menu-btn{display:flex}
+    .header-inner{height:64px;gap:12px}
+    .brand{margin-right:auto}
+    .bottom-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--slate-200);box-shadow:0 -8px 24px rgba(15,23,42,.08)}
+    .bottom-bar .btn{flex:1;min-height:50px;padding:0 12px;font-size:15.5px;border-radius:12px}
+    body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+    section{scroll-margin-top:72px}
+  }
+  @media (max-width: 640px){
+    .container{width:calc(100% - 40px)}
+    .section{padding:64px 0}
+    .sec-head{margin-bottom:32px}
+    .sec-sub{font-size:16px}
+    .hero-inner{padding:40px 0 48px;gap:32px}
+    .hero h1{font-size:32px;margin-bottom:18px}
+    .hero-desc{font-size:16px;margin-bottom:24px}
+    .hero-actions{flex-direction:column}
+    .hero-actions .btn{width:100%}
+    .trust-card{padding:16px 18px;gap:14px}
+    .about-copy p{font-size:16px}
+    .principles{padding:22px 22px 8px}
+    .svc-card,.report-card{padding:24px 22px}
+    .calc-wrap{margin-top:44px;padding-top:40px}
+    .calc-input,.calc-result,.form-card,.contact-card{padding:22px 20px}
+    .calc-row{flex-direction:column;align-items:flex-start;gap:6px}
+    .calc-total{flex-wrap:wrap}
+    .form-grid{grid-template-columns:minmax(0,1fr);gap:0}
+    .brand-logo{width:60px}
+    .brand-text strong{font-size:15px}
+    .brand-text span{font-size:11px}
+    .brand{gap:12px}
+    .seg-btn,.tab-btn{font-size:14.5px}
+    .success-actions .btn{flex:1}
+    .footer-brand .brand-logo{width:58px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- Inline SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="ic-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-8"/></symbol>
+    <symbol id="ic-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+    <symbol id="ic-building" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 9h2a2 2 0 0 1 2 2v10"/><path d="M9 7h2M9 11h2M9 15h2"/></symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+    <symbol id="ic-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="ic-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></symbol>
+    <symbol id="ic-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14v4M8 18h.01M12 18h.01"/></symbol>
+    <symbol id="ic-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="ic-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="ic-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="ic-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  </defs>
+</svg>
+
+<!-- Header -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="eXp Korea 공인중개사 한상우 홈">
+      <svg class="brand-logo" viewBox="0 0 248 136" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M134.8,109.0 L134.2,109.5 L140.8,119.0 L140.8,127.8 L141.0,128.2 L142.0,128.8 L143.2,128.8 L144.5,127.2 L144.5,123.8 L144.2,123.5 L144.5,119.0 L148.0,113.5 L150.8,110.0 L150.8,109.2 L150.2,108.8 L149.5,109.0 L148.0,108.8 L146.8,109.5 L144.0,113.8 L142.8,115.0 L142.2,115.0 L140.8,113.2 L138.2,109.2 L137.0,108.8 Z M112.8,108.8 L112.0,109.2 L112.2,112.0 L114.2,112.2 L115.8,112.0 L116.8,113.0 L116.8,127.8 L117.0,128.2 L118.0,128.8 L119.2,128.8 L119.8,128.5 L120.2,127.5 L120.2,119.2 L120.0,119.0 L120.2,114.2 L120.0,113.5 L120.5,112.5 L121.2,112.0 L124.5,112.0 L125.0,111.5 L125.0,109.5 L124.2,108.8 L122.5,109.0 Z M93.5,108.8 L92.8,109.2 L92.8,128.0 L93.8,128.8 L95.2,128.5 L96.5,128.8 L97.0,128.5 L102.8,128.5 L103.0,128.8 L104.5,127.5 L104.0,125.8 L103.5,125.5 L97.2,125.5 L96.0,124.8 L96.0,109.2 L95.2,108.8 L94.5,109.0 Z M74.5,108.8 L72.0,113.8 L70.8,117.2 L70.0,118.2 L70.0,119.0 L68.0,122.5 L68.0,123.2 L67.0,124.8 L66.8,126.0 L66.0,127.0 L66.0,128.2 L67.0,128.8 L68.0,128.8 L69.0,128.2 L69.8,127.5 L70.2,125.8 L71.5,125.0 L78.5,125.0 L79.8,126.0 L80.2,127.2 L81.5,128.5 L83.0,128.8 L84.0,128.2 L84.2,127.8 L84.0,126.8 L83.0,125.5 L82.0,122.5 L81.0,121.0 L80.8,119.8 L78.8,116.0 L78.8,115.2 L77.5,113.2 L77.5,112.5 L75.8,109.0 Z M74.8,116.5 L75.2,116.5 L76.0,117.2 L76.0,118.0 L77.5,120.5 L77.5,121.2 L76.8,122.0 L73.0,122.0 L72.5,121.5 L72.5,120.8 L73.5,119.0 L73.8,117.8 Z M45.5,109.5 L45.5,128.0 L46.8,128.8 L48.0,128.5 L56.5,128.8 L57.0,128.5 L57.8,127.5 L57.8,126.2 L57.2,125.5 L50.0,125.5 L49.0,124.8 L49.0,121.0 L49.8,120.2 L55.5,120.2 L56.5,119.5 L56.5,118.0 L55.8,117.0 L49.8,117.0 L49.0,116.2 L49.0,112.8 L50.5,112.0 L53.0,112.2 L57.2,112.0 L57.8,111.5 L57.8,109.2 L56.0,108.8 L47.8,108.8 L47.5,109.0 L46.5,108.8 Z M18.8,109.2 L18.8,126.5 L18.5,126.8 L19.0,128.5 L21.0,128.8 L22.0,128.0 L22.0,121.5 L22.8,120.8 L24.8,120.8 L26.0,121.8 L26.0,122.5 L27.0,123.8 L27.2,125.0 L28.8,127.8 L29.5,128.5 L30.2,128.8 L32.2,128.5 L32.8,128.0 L32.8,127.2 L31.8,126.0 L29.5,121.5 L29.8,120.2 L31.2,119.2 L32.8,117.2 L33.2,115.5 L33.2,113.8 L31.5,110.5 L28.0,108.8 L26.0,109.0 L19.5,108.8 Z M22.0,113.0 L22.5,112.2 L23.5,112.0 L27.2,112.0 L29.5,113.8 L29.8,115.8 L28.2,117.5 L27.2,118.0 L23.0,118.0 L22.0,117.2 Z M78.5,21.0 L78.8,22.2 L88.0,34.0 L95.2,44.0 L99.8,49.5 L100.0,50.2 L101.0,50.2 L104.0,46.5 L104.8,45.0 L108.5,40.5 L110.2,37.8 L111.5,36.5 L111.5,35.5 L110.0,34.0 L108.2,31.2 L102.0,23.5 L100.5,21.0 L100.0,20.8 L99.0,21.0 L97.5,20.8 L96.8,21.0 L81.0,21.0 L80.8,20.8 Z M226.8,23.0 L224.8,22.0 L223.2,21.8 L222.2,21.0 L220.5,20.8 L218.8,20.0 L212.5,19.0 L205.8,19.0 L202.0,20.0 L200.2,20.0 L197.0,21.0 L192.2,23.2 L189.5,25.2 L187.0,27.8 L185.0,30.8 L184.0,31.2 L183.5,30.8 L183.5,21.5 L183.0,21.0 L182.2,20.8 L181.2,21.0 L177.8,21.0 L177.5,20.8 L177.0,21.0 L175.2,20.8 L168.2,21.0 L167.5,20.8 L166.0,21.5 L166.0,130.2 L166.5,130.8 L184.0,130.8 L184.8,129.8 L184.5,128.5 L184.5,92.8 L184.8,92.5 L184.5,89.2 L184.8,88.2 L184.5,87.2 L185.0,86.5 L185.8,86.5 L188.8,89.8 L191.5,92.0 L196.2,94.5 L199.5,95.8 L200.5,95.8 L203.8,96.8 L206.0,96.8 L208.0,97.2 L216.0,96.8 L219.5,95.8 L220.8,95.8 L222.5,94.8 L224.0,94.5 L224.5,94.0 L226.2,93.5 L231.0,90.5 L235.8,86.2 L240.8,79.2 L242.8,75.0 L243.8,72.2 L244.0,70.5 L244.8,69.2 L244.8,67.5 L245.8,63.2 L245.8,52.8 L245.0,50.0 L244.8,46.8 L244.0,45.2 L242.8,40.5 L240.8,36.5 L237.5,31.8 L232.2,26.5 Z M199.8,36.2 L201.2,36.2 L203.8,35.5 L208.0,35.5 L214.0,37.0 L216.2,38.5 L217.2,38.8 L221.2,42.0 L223.2,44.2 L225.8,48.5 L225.8,49.2 L226.8,51.5 L227.5,54.8 L227.5,61.2 L226.5,65.5 L224.0,71.0 L222.5,72.5 L222.2,73.2 L218.2,76.8 L211.8,80.0 L208.5,80.0 L208.2,80.2 L199.8,80.0 L196.5,78.8 L191.8,75.8 L189.2,73.2 L185.8,68.0 L185.5,66.5 L184.8,65.0 L184.8,63.8 L183.8,60.8 L184.0,58.8 L183.8,55.5 L186.0,47.8 L188.0,44.5 L192.2,40.0 L195.5,38.0 Z M28.8,20.8 L20.5,24.2 L15.2,27.8 L9.5,33.5 L5.0,40.8 L4.0,44.0 L3.0,45.5 L2.2,48.8 L2.0,51.8 L1.2,54.5 L1.2,58.5 L1.0,58.8 L2.2,67.2 L4.0,73.0 L5.0,74.8 L5.2,76.0 L6.0,76.8 L6.5,78.2 L8.2,81.0 L12.0,85.5 L17.8,90.2 L24.0,93.8 L29.8,95.8 L32.5,96.0 L34.8,96.8 L37.5,96.8 L40.0,97.2 L49.5,96.5 L56.8,94.5 L61.0,92.5 L66.0,89.2 L72.0,83.5 L72.5,82.8 L72.5,82.0 L60.2,72.8 L59.2,72.8 L54.5,77.5 L49.2,80.8 L47.2,81.5 L42.8,82.2 L37.0,82.2 L32.2,81.2 L29.0,79.8 L26.0,77.5 L23.8,75.2 L21.8,72.2 L20.0,67.0 L20.0,65.2 L20.8,64.8 L75.5,64.8 L76.0,64.2 L75.8,50.8 L75.2,49.5 L74.8,45.2 L74.0,44.0 L73.0,40.0 L71.5,36.8 L69.8,34.2 L69.5,33.2 L65.8,28.5 L61.2,24.8 L56.5,22.0 L55.8,22.0 L54.0,21.0 L52.2,20.8 L50.8,20.0 L49.2,20.0 L45.0,19.0 L37.8,19.0 Z M20.0,48.5 L20.8,46.5 L20.8,45.2 L23.8,39.8 L26.8,36.8 L31.8,33.8 L33.0,33.8 L36.8,32.8 L43.2,33.0 L47.2,34.0 L51.2,36.2 L55.0,40.0 L57.0,44.0 L57.8,47.2 L57.8,49.8 L57.2,50.5 L20.8,50.5 L20.0,49.8 Z M239.2,5.8 L238.2,6.5 L238.0,10.5 L238.2,11.0 L239.2,11.0 L239.5,10.2 L240.5,9.8 L241.0,10.8 L241.8,11.2 L242.2,10.5 L241.8,9.0 L242.5,8.0 L242.5,7.0 L241.0,5.8 Z M240.0,6.8 L240.5,6.8 L241.2,7.5 L240.5,8.8 L239.5,7.8 Z M238.8,3.0 L238.0,3.8 L236.8,4.2 L235.0,6.2 L234.8,10.5 L236.0,12.5 L237.5,13.8 L239.2,14.2 L242.0,14.2 L244.2,12.8 L245.5,11.0 L245.8,7.0 L245.0,6.2 L245.0,5.5 L243.2,3.8 L242.5,3.8 L241.5,3.0 Z M239.2,3.8 L241.5,3.8 L243.8,5.5 L245.0,7.5 L245.0,10.0 L244.2,10.8 L243.8,12.0 L242.2,13.0 L241.2,13.2 L238.0,13.0 L236.2,11.2 L235.8,10.2 L236.0,6.5 Z M169.2,3.0 L167.5,3.2 L165.5,3.0 L164.0,3.2 L161.5,3.0 L161.0,3.2 L150.8,3.2 L149.8,3.0 L149.2,3.2 L148.5,3.0 L147.0,4.0 L142.8,10.0 L138.0,15.8 L126.8,30.8 L126.5,31.5 L123.2,35.2 L123.0,36.0 L116.0,44.8 L115.8,45.5 L109.0,54.0 L108.0,55.8 L100.0,65.8 L98.8,68.0 L96.2,70.8 L91.8,77.2 L78.8,94.0 L78.5,95.2 L79.5,95.5 L79.8,95.2 L81.0,95.5 L82.0,95.2 L83.2,95.5 L84.0,95.2 L86.0,95.5 L86.8,95.2 L100.0,95.2 L102.2,92.8 L105.0,88.8 L108.8,84.2 L109.0,83.5 L110.5,82.0 L112.0,79.5 L117.0,73.5 L117.5,73.5 L120.5,76.8 L121.0,78.0 L123.2,80.5 L127.2,86.2 L134.2,95.0 L135.2,95.5 L136.2,95.2 L145.2,95.2 L145.5,95.5 L149.8,95.2 L150.5,95.5 L150.8,95.2 L155.8,95.2 L156.0,95.0 L155.5,93.5 L154.0,92.0 L151.8,88.5 L145.2,80.5 L144.8,79.2 L139.0,72.2 L136.8,68.8 L133.5,65.0 L132.8,63.5 L128.8,58.8 L128.8,57.8 L146.0,34.8 L149.8,30.2 L152.8,25.8 L155.2,23.0 L157.8,19.2 L169.0,4.8 L169.5,3.8 Z"/></svg>
+      <span class="brand-line" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>공인중개사 한상우</strong>
+        <span>이엑스피코리아(eXp Korea)</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#about">소개</a>
+      <a href="#services">전문 분야</a>
+      <a href="#report">실거래 리포트</a>
+      <a href="#consult">매물·상담 접수</a>
+    </nav>
+    <a class="header-phone" href="tel:01026668249" aria-label="전화 상담 010-2666-8249">
+      <svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>
+      010-2666-8249
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-controls="mobileNav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴" hidden>
+    <a class="m-link" href="#about">소개 <svg class="ic" aria-hidden="true"><use href="#ic-chevron"></use></svg></a>
+    <a class="m-link" href="#services">전문 분야 <svg class="ic" aria-hidden="true"><use href="#ic-chevron"></use></svg></a>
+    <a class="m-link" href="#report">실거래 리포트 <svg class="ic" aria-hidden="true"><use href="#ic-chevron"></use></svg></a>
+    <a class="m-link" href="#consult">매물·상담 접수 <svg class="ic" aria-hidden="true"><use href="#ic-chevron"></use></svg></a>
+    <div class="mobile-nav-cta">
+      <a class="btn btn-primary" href="#consult">매물·상담 접수하기</a>
+      <a class="btn btn-outline" href="tel:01026668249"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg> 전화 상담 010-2666-8249</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker">eXp Korea 소속 공인중개사 한상우</p>
+        <h1 id="heroTitle">실거래로 확인하고,<br><span class="hl">근거 있게</span> 결정합니다.</h1>
+        <p class="hero-lead">실거래 데이터 분석 · 주거·상업용 부동산 중개</p>
+        <p class="hero-desc">아파트·오피스텔 매매와 전월세, 상가·수익형 건물까지. 국토교통부 실거래가와 현장 확인 자료를 바탕으로 비용과 조건을 정리해 안내합니다. 서울·수도권 전역에서 상담합니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#consult">매물·상담 접수하기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"></use></svg></a>
+          <a class="btn btn-ghost" href="#report">실거래 리포트 보기</a>
+        </div>
+      </div>
+      <div class="trust">
+        <p class="trust-head">이런 기준으로 상담합니다</p>
+        <div class="trust-list">
+          <div class="trust-card">
+            <svg class="ic" aria-hidden="true"><use href="#ic-chart"></use></svg>
+            <div>
+              <h3>실거래 데이터 기반 분석</h3>
+              <p>국토교통부 실거래가와 단지·상권 흐름을 직접 정리해 제시합니다.</p>
+            </div>
+          </div>
+          <div class="trust-card">
+            <svg class="ic is-amber" aria-hidden="true"><use href="#ic-user-check"></use></svg>
+            <div>
+              <h3>공인중개사 1:1 직접 상담</h3>
+              <p>접수된 내용은 공인중개사가 직접 확인하고 답변합니다.</p>
+            </div>
+          </div>
+          <div class="trust-card">
+            <svg class="ic" aria-hidden="true"><use href="#ic-building"></use></svg>
+            <div>
+              <h3>주거·상업용 통합 중개</h3>
+              <p>아파트·오피스텔부터 상가·수익형 건물까지 함께 상담합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">소개</p>
+        <h2 class="sec-title" id="aboutTitle">실거래 데이터를 근거로, 과장 없이 안내합니다</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>안녕하세요. <strong>eXp Korea(이엑스피코리아) 소속 공인중개사 한상우</strong>입니다. 아파트·오피스텔 매매와 전월세, 상가·수익형 건물 매매를 상담합니다.</p>
+          <p>부동산 거래는 결국 숫자와 확인의 문제라고 생각합니다. 실거래가와 전세가율, 취득세·중개보수 같은 비용, 권리관계와 현장 조건을 하나씩 확인한 뒤 결정하실 수 있도록 자료를 정리해 드립니다.</p>
+          <p>지역에 제한을 두지 않고 서울·수도권 전역에서 상담하며, 네이버 블로그와 유튜브 '굿데이 부동산 TV'에 실거래 분석 글과 영상을 올리고 있습니다.</p>
+          <p class="about-sign"><strong>공인중개사 한상우</strong> · 이엑스피코리아(eXp Korea)</p>
+        </div>
+        <div class="principles" aria-label="상담 원칙">
+          <h3>상담 원칙</h3>
+          <div class="principle">
+            <svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>
+            <div>
+              <strong>확인된 자료만 안내합니다</strong>
+              <p>국토교통부 실거래가, 등기·건축물대장 등 확인 가능한 자료를 기준으로 말씀드립니다.</p>
+            </div>
+          </div>
+          <div class="principle">
+            <svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>
+            <div>
+              <strong>비용을 먼저 계산합니다</strong>
+              <p>취득세, 중개보수, 자금 계획까지 실제로 드는 돈을 먼저 정리합니다.</p>
+            </div>
+          </div>
+          <div class="principle">
+            <svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>
+            <div>
+              <strong>장점만 말하지 않습니다</strong>
+              <p>조건이 맞지 않으면 솔직하게 말씀드리고, 리스크도 함께 확인합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section section-alt" id="services" aria-labelledby="servicesTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">전문 분야</p>
+        <h2 class="sec-title" id="servicesTitle">주거부터 상업용까지, 필요한 중개를 한 곳에서</h2>
+        <p class="sec-sub">물건 유형에 맞는 자료와 절차로 안내합니다.</p>
+      </div>
+      <div class="services-grid">
+        <article class="svc-card">
+          <svg class="ic svc-icon" aria-hidden="true"><use href="#ic-home"></use></svg>
+          <h3>아파트·오피스텔 매매</h3>
+          <p>단지별 실거래가와 전세가율, 취득세·자금 계획까지 함께 정리합니다.</p>
+          <ul class="svc-list">
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>단지·평형별 실거래 시세 분석</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>취득세·중개보수 사전 계산</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>자금 계획과 일정 조율</li>
+          </ul>
+        </article>
+        <article class="svc-card">
+          <svg class="ic svc-icon" aria-hidden="true"><use href="#ic-doc"></use></svg>
+          <h3>전월세·임대차</h3>
+          <p>전세가율과 권리관계를 확인하고 안전한 계약 조건을 함께 봅니다.</p>
+          <ul class="svc-list">
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>전세가율·시세 대비 적정성 검토</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>등기·건축물대장 권리관계 확인</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>계약 조건과 특약 정리</li>
+          </ul>
+        </article>
+        <article class="svc-card">
+          <svg class="ic svc-icon" aria-hidden="true"><use href="#ic-store"></use></svg>
+          <h3>상가·수익형 건물</h3>
+          <p>임대 수익과 공실, 상권 흐름을 분석해 매수·매도를 돕습니다.</p>
+          <ul class="svc-list">
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>임대료·수익률 시트 작성</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>상권 유동·업종 분석</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>비공개 매각·실수요 매칭</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Report + Calculator -->
+  <section class="section" id="report" aria-labelledby="reportTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">실거래 리포트</p>
+        <h2 class="sec-title" id="reportTitle">상담 전에 숫자부터 확인해 보세요</h2>
+        <p class="sec-sub">블로그와 유튜브에 올리는 실거래 분석 자료를 상담에도 그대로 활용합니다.</p>
+      </div>
+      <div class="report-grid">
+        <a class="report-card" href="https://blog.naver.com/goodday4949" target="_blank" rel="noopener">
+          <span class="report-tag">블로그</span>
+          <h3>실거래 시세 브리핑</h3>
+          <p>단지·평형별 최근 실거래가와 전세 시세 흐름을 정리해 블로그에 올립니다.</p>
+          <span class="report-link">blog.naver.com/goodday4949 <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"></use></svg></span>
+        </a>
+        <a class="report-card" href="https://www.youtube.com/@goodday4949_tv" target="_blank" rel="noopener">
+          <span class="report-tag">유튜브</span>
+          <h3>굿데이 부동산 TV</h3>
+          <p>취득세·대출·실거래 기준을 짧은 영상으로 알기 쉽게 설명합니다.</p>
+          <span class="report-link">youtube.com/@goodday4949_tv <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"></use></svg></span>
+        </a>
+        <div class="report-card">
+          <span class="report-tag">상담 자료</span>
+          <h3>매물·상가 검토 시트</h3>
+          <p>상담 시 매물별 시세·권리관계·수익률을 정리한 검토 시트를 함께 드립니다.</p>
+          <a class="report-link" href="#consult">검토 요청하기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"></use></svg></a>
+        </div>
+      </div>
+
+      <!-- Calculator -->
+      <div class="calc-wrap" id="calc">
+        <div class="calc-head">
+          <h3>중개보수·취득세 간편 계산기</h3>
+          <p>물건 유형과 거래 금액을 입력하면 법정 상한요율 기준 중개보수와 취득세를 바로 계산합니다.</p>
+        </div>
+        <div class="calc-grid">
+          <div class="calc-input">
+            <span class="field-label" id="calcTypeLabel">물건 유형</span>
+            <div class="seg" role="group" aria-labelledby="calcTypeLabel">
+              <button type="button" class="seg-btn" data-type="house" aria-pressed="true">아파트·주택</button>
+              <button type="button" class="seg-btn" data-type="officetel" aria-pressed="false">오피스텔</button>
+              <button type="button" class="seg-btn" data-type="commercial" aria-pressed="false">상가·건물</button>
+            </div>
+            <label class="field-label" for="dealAmount">거래 금액 (매매가)</label>
+            <div class="amount-wrap">
+              <input id="dealAmount" type="text" inputmode="numeric" autocomplete="off" value="80000" aria-describedby="amountRead">
+              <span class="amount-unit">만원</span>
+            </div>
+            <p class="amount-read" id="amountRead" aria-live="polite">8억 원</p>
+            <div class="presets" role="group" aria-label="금액 빠른 선택">
+              <button type="button" class="preset" data-amount="50000" aria-pressed="false">5억</button>
+              <button type="button" class="preset" data-amount="80000" aria-pressed="true">8억</button>
+              <button type="button" class="preset" data-amount="100000" aria-pressed="false">10억</button>
+              <button type="button" class="preset" data-amount="150000" aria-pressed="false">15억</button>
+            </div>
+            <p class="calc-tip">금액은 만원 단위로 입력합니다. 예를 들어 8억 5천만 원은 <strong>85000</strong>을 입력하세요.</p>
+          </div>
+          <div class="calc-result" aria-live="polite">
+            <p class="calc-scope" id="calcScope">아파트·주택 매매 기준 · 1주택, 전용 85㎡ 이하</p>
+            <div class="calc-row">
+              <div>
+                <span class="label">중개보수</span>
+                <span class="sub" id="feeRate">법정 상한 0.4% · VAT 포함</span>
+              </div>
+              <strong class="val" id="feeOut">약 352만 원</strong>
+            </div>
+            <div class="calc-row">
+              <div>
+                <span class="label">취득세</span>
+                <span class="sub" id="acqRate">본세 2.33% + 지방교육세 0.23%</span>
+              </div>
+              <strong class="val" id="acqOut">약 2,053만 원</strong>
+            </div>
+            <div class="calc-total">
+              <span>합계</span>
+              <strong id="totalOut">약 2,405만 원</strong>
+            </div>
+            <p class="calc-note">참고용 간이 계산입니다. 실제 중개보수는 협의 요율에 따라, 취득세는 주택 수·규제지역·전용면적·감면 여부에 따라 달라질 수 있습니다. 주거용 오피스텔은 주택으로 보아 세율이 달라질 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Consult -->
+  <section class="section section-alt" id="consult" aria-labelledby="consultTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">매물·상담 접수</p>
+        <h2 class="sec-title" id="consultTitle">매도·매수·상가, 편한 방법으로 남겨주세요</h2>
+        <p class="sec-sub">남겨주신 내용을 확인한 뒤 공인중개사가 직접 연락드립니다.</p>
+      </div>
+      <div class="consult-grid">
+        <div class="form-card">
+          <form id="consultForm" novalidate>
+            <div class="tabs" role="group" aria-label="접수 유형">
+              <button type="button" class="tab-btn" data-tab="sell" data-label="매도 접수" aria-pressed="false">매도 접수</button>
+              <button type="button" class="tab-btn" data-tab="buy" data-label="매수 상담" aria-pressed="true">매수 상담</button>
+              <button type="button" class="tab-btn" data-tab="commercial" data-label="상가 문의" aria-pressed="false">상가 문의</button>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="uName">성함<span class="req" aria-hidden="true">*</span></label>
+                <input id="uName" name="name" type="text" autocomplete="name" placeholder="예: 홍길동" required aria-required="true">
+              </div>
+              <div class="field">
+                <label for="uPhone">연락처<span class="req" aria-hidden="true">*</span></label>
+                <input id="uPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" required aria-required="true">
+              </div>
+            </div>
+            <div class="field">
+              <label for="uArea" id="areaLabel">관심 지역 · 매물</label>
+              <input id="uArea" name="area" type="text" placeholder="예: 희망 지역, 단지명">
+            </div>
+            <div class="field">
+              <label for="uMemo">상세 내용</label>
+              <textarea id="uMemo" name="memo" rows="3" placeholder="예산, 희망 면적, 입주 시기, 대출 필요 여부 등을 적어주세요."></textarea>
+            </div>
+            <label class="consent" for="uAgree">
+              <input id="uAgree" name="agree" type="checkbox" required aria-required="true">
+              <span>상담을 위해 성함·연락처 등 입력하신 정보를 수집·이용하는 데 동의합니다.</span>
+            </label>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-block">상담 접수하기 <svg class="ic" aria-hidden="true"><use href="#ic-send"></use></svg></button>
+            <p class="form-note">※ 이 페이지는 샘플 미리보기입니다. 접수 내용은 실제로 전송되지 않습니다.</p>
+          </form>
+          <div class="success" id="successPanel" hidden>
+            <svg class="ic success-icon" aria-hidden="true"><use href="#ic-check-circle"></use></svg>
+            <h3 id="successTitle" tabindex="-1">접수가 완료되었습니다.</h3>
+            <p id="successDesc"></p>
+            <dl class="success-summary" id="successSummary"></dl>
+            <div class="success-actions">
+              <button type="button" class="btn btn-outline" id="resetFormBtn">새로 접수하기</button>
+              <a class="btn btn-primary" href="tel:01026668249"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg> 전화 상담</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="contact-card" aria-label="연락처와 채널">
+          <p class="eyebrow">직접 연락</p>
+          <a class="contact-phone" href="tel:01026668249"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg> 010-2666-8249</a>
+          <p class="contact-who">공인중개사 한상우 · 이엑스피코리아(eXp Korea)</p>
+          <div class="contact-div"></div>
+          <div class="contact-links">
+            <a href="https://blog.naver.com/goodday4949" target="_blank" rel="noopener">
+              <svg class="ic" aria-hidden="true"><use href="#ic-pen"></use></svg>
+              <span>네이버 블로그<span class="meta">blog.naver.com/goodday4949</span></span>
+              <svg class="ic go" aria-hidden="true"><use href="#ic-chevron"></use></svg>
+            </a>
+            <a href="https://www.youtube.com/@goodday4949_tv" target="_blank" rel="noopener">
+              <svg class="ic" aria-hidden="true"><use href="#ic-youtube"></use></svg>
+              <span>유튜브 굿데이 부동산 TV<span class="meta">youtube.com/@goodday4949_tv</span></span>
+              <svg class="ic go" aria-hidden="true"><use href="#ic-chevron"></use></svg>
+            </a>
+            <a href="https://www.instagram.com/goodday4949_tv" target="_blank" rel="noopener">
+              <svg class="ic" aria-hidden="true"><use href="#ic-instagram"></use></svg>
+              <span>인스타그램<span class="meta">instagram.com/goodday4949_tv</span></span>
+              <svg class="ic go" aria-hidden="true"><use href="#ic-chevron"></use></svg>
+            </a>
+          </div>
+          <p class="contact-note">지역 제한 없이 서울·수도권 전역에서 상담합니다. 급한 문의는 전화가 가장 빠릅니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg class="brand-logo" viewBox="0 0 248 136" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M134.8,109.0 L134.2,109.5 L140.8,119.0 L140.8,127.8 L141.0,128.2 L142.0,128.8 L143.2,128.8 L144.5,127.2 L144.5,123.8 L144.2,123.5 L144.5,119.0 L148.0,113.5 L150.8,110.0 L150.8,109.2 L150.2,108.8 L149.5,109.0 L148.0,108.8 L146.8,109.5 L144.0,113.8 L142.8,115.0 L142.2,115.0 L140.8,113.2 L138.2,109.2 L137.0,108.8 Z M112.8,108.8 L112.0,109.2 L112.2,112.0 L114.2,112.2 L115.8,112.0 L116.8,113.0 L116.8,127.8 L117.0,128.2 L118.0,128.8 L119.2,128.8 L119.8,128.5 L120.2,127.5 L120.2,119.2 L120.0,119.0 L120.2,114.2 L120.0,113.5 L120.5,112.5 L121.2,112.0 L124.5,112.0 L125.0,111.5 L125.0,109.5 L124.2,108.8 L122.5,109.0 Z M93.5,108.8 L92.8,109.2 L92.8,128.0 L93.8,128.8 L95.2,128.5 L96.5,128.8 L97.0,128.5 L102.8,128.5 L103.0,128.8 L104.5,127.5 L104.0,125.8 L103.5,125.5 L97.2,125.5 L96.0,124.8 L96.0,109.2 L95.2,108.8 L94.5,109.0 Z M74.5,108.8 L72.0,113.8 L70.8,117.2 L70.0,118.2 L70.0,119.0 L68.0,122.5 L68.0,123.2 L67.0,124.8 L66.8,126.0 L66.0,127.0 L66.0,128.2 L67.0,128.8 L68.0,128.8 L69.0,128.2 L69.8,127.5 L70.2,125.8 L71.5,125.0 L78.5,125.0 L79.8,126.0 L80.2,127.2 L81.5,128.5 L83.0,128.8 L84.0,128.2 L84.2,127.8 L84.0,126.8 L83.0,125.5 L82.0,122.5 L81.0,121.0 L80.8,119.8 L78.8,116.0 L78.8,115.2 L77.5,113.2 L77.5,112.5 L75.8,109.0 Z M74.8,116.5 L75.2,116.5 L76.0,117.2 L76.0,118.0 L77.5,120.5 L77.5,121.2 L76.8,122.0 L73.0,122.0 L72.5,121.5 L72.5,120.8 L73.5,119.0 L73.8,117.8 Z M45.5,109.5 L45.5,128.0 L46.8,128.8 L48.0,128.5 L56.5,128.8 L57.0,128.5 L57.8,127.5 L57.8,126.2 L57.2,125.5 L50.0,125.5 L49.0,124.8 L49.0,121.0 L49.8,120.2 L55.5,120.2 L56.5,119.5 L56.5,118.0 L55.8,117.0 L49.8,117.0 L49.0,116.2 L49.0,112.8 L50.5,112.0 L53.0,112.2 L57.2,112.0 L57.8,111.5 L57.8,109.2 L56.0,108.8 L47.8,108.8 L47.5,109.0 L46.5,108.8 Z M18.8,109.2 L18.8,126.5 L18.5,126.8 L19.0,128.5 L21.0,128.8 L22.0,128.0 L22.0,121.5 L22.8,120.8 L24.8,120.8 L26.0,121.8 L26.0,122.5 L27.0,123.8 L27.2,125.0 L28.8,127.8 L29.5,128.5 L30.2,128.8 L32.2,128.5 L32.8,128.0 L32.8,127.2 L31.8,126.0 L29.5,121.5 L29.8,120.2 L31.2,119.2 L32.8,117.2 L33.2,115.5 L33.2,113.8 L31.5,110.5 L28.0,108.8 L26.0,109.0 L19.5,108.8 Z M22.0,113.0 L22.5,112.2 L23.5,112.0 L27.2,112.0 L29.5,113.8 L29.8,115.8 L28.2,117.5 L27.2,118.0 L23.0,118.0 L22.0,117.2 Z M78.5,21.0 L78.8,22.2 L88.0,34.0 L95.2,44.0 L99.8,49.5 L100.0,50.2 L101.0,50.2 L104.0,46.5 L104.8,45.0 L108.5,40.5 L110.2,37.8 L111.5,36.5 L111.5,35.5 L110.0,34.0 L108.2,31.2 L102.0,23.5 L100.5,21.0 L100.0,20.8 L99.0,21.0 L97.5,20.8 L96.8,21.0 L81.0,21.0 L80.8,20.8 Z M226.8,23.0 L224.8,22.0 L223.2,21.8 L222.2,21.0 L220.5,20.8 L218.8,20.0 L212.5,19.0 L205.8,19.0 L202.0,20.0 L200.2,20.0 L197.0,21.0 L192.2,23.2 L189.5,25.2 L187.0,27.8 L185.0,30.8 L184.0,31.2 L183.5,30.8 L183.5,21.5 L183.0,21.0 L182.2,20.8 L181.2,21.0 L177.8,21.0 L177.5,20.8 L177.0,21.0 L175.2,20.8 L168.2,21.0 L167.5,20.8 L166.0,21.5 L166.0,130.2 L166.5,130.8 L184.0,130.8 L184.8,129.8 L184.5,128.5 L184.5,92.8 L184.8,92.5 L184.5,89.2 L184.8,88.2 L184.5,87.2 L185.0,86.5 L185.8,86.5 L188.8,89.8 L191.5,92.0 L196.2,94.5 L199.5,95.8 L200.5,95.8 L203.8,96.8 L206.0,96.8 L208.0,97.2 L216.0,96.8 L219.5,95.8 L220.8,95.8 L222.5,94.8 L224.0,94.5 L224.5,94.0 L226.2,93.5 L231.0,90.5 L235.8,86.2 L240.8,79.2 L242.8,75.0 L243.8,72.2 L244.0,70.5 L244.8,69.2 L244.8,67.5 L245.8,63.2 L245.8,52.8 L245.0,50.0 L244.8,46.8 L244.0,45.2 L242.8,40.5 L240.8,36.5 L237.5,31.8 L232.2,26.5 Z M199.8,36.2 L201.2,36.2 L203.8,35.5 L208.0,35.5 L214.0,37.0 L216.2,38.5 L217.2,38.8 L221.2,42.0 L223.2,44.2 L225.8,48.5 L225.8,49.2 L226.8,51.5 L227.5,54.8 L227.5,61.2 L226.5,65.5 L224.0,71.0 L222.5,72.5 L222.2,73.2 L218.2,76.8 L211.8,80.0 L208.5,80.0 L208.2,80.2 L199.8,80.0 L196.5,78.8 L191.8,75.8 L189.2,73.2 L185.8,68.0 L185.5,66.5 L184.8,65.0 L184.8,63.8 L183.8,60.8 L184.0,58.8 L183.8,55.5 L186.0,47.8 L188.0,44.5 L192.2,40.0 L195.5,38.0 Z M28.8,20.8 L20.5,24.2 L15.2,27.8 L9.5,33.5 L5.0,40.8 L4.0,44.0 L3.0,45.5 L2.2,48.8 L2.0,51.8 L1.2,54.5 L1.2,58.5 L1.0,58.8 L2.2,67.2 L4.0,73.0 L5.0,74.8 L5.2,76.0 L6.0,76.8 L6.5,78.2 L8.2,81.0 L12.0,85.5 L17.8,90.2 L24.0,93.8 L29.8,95.8 L32.5,96.0 L34.8,96.8 L37.5,96.8 L40.0,97.2 L49.5,96.5 L56.8,94.5 L61.0,92.5 L66.0,89.2 L72.0,83.5 L72.5,82.8 L72.5,82.0 L60.2,72.8 L59.2,72.8 L54.5,77.5 L49.2,80.8 L47.2,81.5 L42.8,82.2 L37.0,82.2 L32.2,81.2 L29.0,79.8 L26.0,77.5 L23.8,75.2 L21.8,72.2 L20.0,67.0 L20.0,65.2 L20.8,64.8 L75.5,64.8 L76.0,64.2 L75.8,50.8 L75.2,49.5 L74.8,45.2 L74.0,44.0 L73.0,40.0 L71.5,36.8 L69.8,34.2 L69.5,33.2 L65.8,28.5 L61.2,24.8 L56.5,22.0 L55.8,22.0 L54.0,21.0 L52.2,20.8 L50.8,20.0 L49.2,20.0 L45.0,19.0 L37.8,19.0 Z M20.0,48.5 L20.8,46.5 L20.8,45.2 L23.8,39.8 L26.8,36.8 L31.8,33.8 L33.0,33.8 L36.8,32.8 L43.2,33.0 L47.2,34.0 L51.2,36.2 L55.0,40.0 L57.0,44.0 L57.8,47.2 L57.8,49.8 L57.2,50.5 L20.8,50.5 L20.0,49.8 Z M239.2,5.8 L238.2,6.5 L238.0,10.5 L238.2,11.0 L239.2,11.0 L239.5,10.2 L240.5,9.8 L241.0,10.8 L241.8,11.2 L242.2,10.5 L241.8,9.0 L242.5,8.0 L242.5,7.0 L241.0,5.8 Z M240.0,6.8 L240.5,6.8 L241.2,7.5 L240.5,8.8 L239.5,7.8 Z M238.8,3.0 L238.0,3.8 L236.8,4.2 L235.0,6.2 L234.8,10.5 L236.0,12.5 L237.5,13.8 L239.2,14.2 L242.0,14.2 L244.2,12.8 L245.5,11.0 L245.8,7.0 L245.0,6.2 L245.0,5.5 L243.2,3.8 L242.5,3.8 L241.5,3.0 Z M239.2,3.8 L241.5,3.8 L243.8,5.5 L245.0,7.5 L245.0,10.0 L244.2,10.8 L243.8,12.0 L242.2,13.0 L241.2,13.2 L238.0,13.0 L236.2,11.2 L235.8,10.2 L236.0,6.5 Z M169.2,3.0 L167.5,3.2 L165.5,3.0 L164.0,3.2 L161.5,3.0 L161.0,3.2 L150.8,3.2 L149.8,3.0 L149.2,3.2 L148.5,3.0 L147.0,4.0 L142.8,10.0 L138.0,15.8 L126.8,30.8 L126.5,31.5 L123.2,35.2 L123.0,36.0 L116.0,44.8 L115.8,45.5 L109.0,54.0 L108.0,55.8 L100.0,65.8 L98.8,68.0 L96.2,70.8 L91.8,77.2 L78.8,94.0 L78.5,95.2 L79.5,95.5 L79.8,95.2 L81.0,95.5 L82.0,95.2 L83.2,95.5 L84.0,95.2 L86.0,95.5 L86.8,95.2 L100.0,95.2 L102.2,92.8 L105.0,88.8 L108.8,84.2 L109.0,83.5 L110.5,82.0 L112.0,79.5 L117.0,73.5 L117.5,73.5 L120.5,76.8 L121.0,78.0 L123.2,80.5 L127.2,86.2 L134.2,95.0 L135.2,95.5 L136.2,95.2 L145.2,95.2 L145.5,95.5 L149.8,95.2 L150.5,95.5 L150.8,95.2 L155.8,95.2 L156.0,95.0 L155.5,93.5 L154.0,92.0 L151.8,88.5 L145.2,80.5 L144.8,79.2 L139.0,72.2 L136.8,68.8 L133.5,65.0 L132.8,63.5 L128.8,58.8 L128.8,57.8 L146.0,34.8 L149.8,30.2 L152.8,25.8 L155.2,23.0 L157.8,19.2 L169.0,4.8 L169.5,3.8 Z"/></svg>
+        <span class="brand-line" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>eXp Korea | 공인중개사 한상우</strong>
+          <span>실거래 데이터 분석 · 주거·상업용 부동산 중개</span>
+        </span>
+      </div>
+      <nav class="footer-links" aria-label="채널 링크">
+        <a href="https://blog.naver.com/goodday4949" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-pen"></use></svg>블로그</a>
+        <a href="https://www.youtube.com/@goodday4949_tv" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-youtube"></use></svg>유튜브</a>
+        <a href="https://www.instagram.com/goodday4949_tv" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-instagram"></use></svg>인스타그램</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>eXp Korea | 공인중개사 한상우 · <a href="tel:01026668249">010-2666-8249</a></span>
+      <span>© 2026 eXp Korea. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile fixed quick bar -->
+<div class="bottom-bar" role="region" aria-label="빠른 상담">
+  <a class="btn btn-outline" href="tel:01026668249"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>전화 상담</a>
+  <a class="btn btn-primary" href="#consult"><svg class="ic" aria-hidden="true"><use href="#ic-send"></use></svg>상담 접수</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Header shadow ---------- */
+  var header = document.getElementById('siteHeader');
+  function onScroll() {
+    if (window.scrollY > 4) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileNav = document.getElementById('mobileNav');
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    if (open) mobileNav.removeAttribute('hidden');
+    else mobileNav.setAttribute('hidden', '');
+  }
+  menuBtn.addEventListener('click', function () {
+    setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+  });
+  mobileNav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 920) setMenu(false);
+  });
+
+  /* ---------- Calculator ---------- */
+  var calcState = { type: 'house', amount: 80000 };
+  var TYPE_SCOPE = {
+    house: '아파트·주택 매매 기준 · 1주택, 전용 85㎡ 이하',
+    officetel: '오피스텔 매매 기준 · 취득세 4.6%',
+    commercial: '상가·건물 매매 기준 · 취득세 4.6%'
+  };
+  var amountInput = document.getElementById('dealAmount');
+  var amountRead = document.getElementById('amountRead');
+  var calcScope = document.getElementById('calcScope');
+  var feeRateEl = document.getElementById('feeRate');
+  var feeOutEl = document.getElementById('feeOut');
+  var acqRateEl = document.getElementById('acqRate');
+  var acqOutEl = document.getElementById('acqOut');
+  var totalOutEl = document.getElementById('totalOut');
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.preset'));
+
+  function pctText(decimal) {
+    return (decimal * 100).toFixed(2).replace(/\.?0+$/, '') + '%';
+  }
+  function fmtWon(w) {
+    w = Math.round(w);
+    if (w <= 0) return '0원';
+    var approx = (w % 10000) !== 0;
+    var prefix = approx ? '약 ' : '';
+    if (w >= 100000000) {
+      var eok = Math.floor(w / 100000000);
+      var man = Math.round((w % 100000000) / 10000);
+      return prefix + eok.toLocaleString('ko-KR') + '억' + (man > 0 ? ' ' + man.toLocaleString('ko-KR') + '만' : '') + ' 원';
+    }
+    if (w >= 10000) {
+      return prefix + Math.round(w / 10000).toLocaleString('ko-KR') + '만 원';
+    }
+    return prefix + w.toLocaleString('ko-KR') + '원';
+  }
+  function readingAmount(man) {
+    if (!man) return '금액을 입력해 주세요';
+    var eok = Math.floor(man / 10000);
+    var rest = man % 10000;
+    var s = '';
+    if (eok > 0) s += eok.toLocaleString('ko-KR') + '억 ';
+    if (rest > 0) s += rest.toLocaleString('ko-KR') + '만 ';
+    return s.trim() + ' 원';
+  }
+  function maxFeeRule(type, won) {
+    if (type === 'commercial') return { rate: 0.9, limit: null };
+    if (type === 'officetel') return { rate: 0.5, limit: null };
+    if (won < 50000000) return { rate: 0.6, limit: 250000 };
+    if (won < 200000000) return { rate: 0.5, limit: 800000 };
+    if (won < 900000000) return { rate: 0.4, limit: null };
+    if (won < 1200000000) return { rate: 0.5, limit: null };
+    if (won < 1500000000) return { rate: 0.6, limit: null };
+    return { rate: 0.7, limit: null };
+  }
+  function acqTax(type, won) {
+    if (type !== 'house') {
+      var total = won * 0.046;
+      return { total: total, rateText: '취득세 4.0% + 지방교육세 0.4% + 농특세 0.2%' };
+    }
+    var baseRate;
+    if (won <= 600000000) baseRate = 0.01;
+    else if (won <= 900000000) baseRate = ((won * 2 / 300000000) - 3) / 100;
+    else baseRate = 0.03;
+    var base = won * baseRate;
+    var edu = base * 0.1;
+    return { total: base + edu, rateText: '본세 ' + pctText(baseRate) + ' + 지방교육세 ' + pctText(baseRate * 0.1) };
+  }
+  function renderCalc() {
+    var won = calcState.amount * 10000;
+    var rule = maxFeeRule(calcState.type, won);
+    var fee = won * rule.rate / 100;
+    var limited = false;
+    if (rule.limit && fee > rule.limit) { fee = rule.limit; limited = true; }
+    var feeVat = fee * 1.1;
+    var acq = acqTax(calcState.type, won);
+    var total = feeVat + acq.total;
+
+    calcScope.textContent = TYPE_SCOPE[calcState.type];
+    amountRead.textContent = readingAmount(calcState.amount);
+    amountRead.classList.toggle('is-empty', calcState.amount === 0);
+
+    var rateLine = '법정 상한 ' + pctText(rule.rate / 100);
+    if (rule.limit) rateLine += ' · 한도 ' + (rule.limit / 10000).toLocaleString('ko-KR') + '만 원' + (limited ? ' 적용' : '');
+    rateLine += ' · VAT 포함';
+    feeRateEl.textContent = rateLine;
+    feeOutEl.textContent = won > 0 ? fmtWon(feeVat) : '0원';
+    acqRateEl.textContent = acq.rateText;
+    acqOutEl.textContent = won > 0 ? fmtWon(acq.total) : '0원';
+    totalOutEl.textContent = won > 0 ? fmtWon(total) : '0원';
+
+    presetBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-amount')) === calcState.amount));
+    });
+  }
+  amountInput.addEventListener('input', function () {
+    var digits = amountInput.value.replace(/[^0-9]/g, '').slice(0, 9);
+    if (amountInput.value !== digits) amountInput.value = digits;
+    calcState.amount = digits ? parseInt(digits, 10) : 0;
+    renderCalc();
+  });
+  amountInput.addEventListener('focus', function () { amountInput.select(); });
+  segBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      calcState.type = btn.getAttribute('data-type');
+      segBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      renderCalc();
+    });
+  });
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      amountInput.value = btn.getAttribute('data-amount');
+      calcState.amount = parseInt(btn.getAttribute('data-amount'), 10);
+      renderCalc();
+    });
+  });
+  renderCalc();
+
+  /* ---------- Consult form ---------- */
+  var TABS = {
+    sell: {
+      label: '매도 접수',
+      areaLabel: '매물 소재지 · 단지명',
+      areaPlace: '예: 아파트 단지명·동·호수 또는 상가 주소',
+      memoPlace: '매도 희망 시기, 희망 가격, 현재 임대차 여부 등을 적어주세요.'
+    },
+    buy: {
+      label: '매수 상담',
+      areaLabel: '관심 지역 · 매물',
+      areaPlace: '예: 희망 지역, 단지명',
+      memoPlace: '예산, 희망 면적, 입주 시기, 대출 필요 여부 등을 적어주세요.'
+    },
+    commercial: {
+      label: '상가 문의',
+      areaLabel: '상가 위치 · 상권',
+      areaPlace: '예: 상권 위치, 건물명',
+      memoPlace: '관심 업종, 희망 면적, 예산, 임대 여부 등을 적어주세요.'
+    }
+  };
+  var activeTab = 'buy';
+  var form = document.getElementById('consultForm');
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var areaLabel = document.getElementById('areaLabel');
+  var areaInput = document.getElementById('uArea');
+  var memoInput = document.getElementById('uMemo');
+  var nameInput = document.getElementById('uName');
+  var phoneInput = document.getElementById('uPhone');
+  var agreeInput = document.getElementById('uAgree');
+  var formError = document.getElementById('formError');
+  var successPanel = document.getElementById('successPanel');
+  var successTitle = document.getElementById('successTitle');
+  var successDesc = document.getElementById('successDesc');
+  var successSummary = document.getElementById('successSummary');
+  var resetFormBtn = document.getElementById('resetFormBtn');
+
+  function applyTab(id) {
+    activeTab = id;
+    var t = TABS[id];
+    tabBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === id)); });
+    areaLabel.textContent = t.areaLabel;
+    areaInput.placeholder = t.areaPlace;
+    memoInput.placeholder = t.memoPlace;
+  }
+  tabBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyTab(b.getAttribute('data-tab')); });
+  });
+  applyTab(activeTab);
+
+  function showError(msg) {
+    formError.innerHTML = '';
+    var ic = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ic.setAttribute('class', 'ic');
+    ic.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#ic-alert');
+    ic.appendChild(use);
+    var span = document.createElement('span');
+    span.textContent = msg;
+    formError.appendChild(ic);
+    formError.appendChild(span);
+    formError.hidden = false;
+  }
+  function clearError() {
+    formError.hidden = true;
+    formError.textContent = '';
+    [nameInput, phoneInput, agreeInput].forEach(function (el) { el.removeAttribute('aria-invalid'); });
+  }
+  [nameInput, phoneInput, agreeInput].forEach(function (el) {
+    el.addEventListener('input', function () {
+      el.removeAttribute('aria-invalid');
+      if (!formError.hidden) clearError();
+    });
+    el.addEventListener('change', function () {
+      if (el === agreeInput) { el.removeAttribute('aria-invalid'); if (!formError.hidden) clearError(); }
+    });
+  });
+  function addSummaryRow(dtText, ddText) {
+    var row = document.createElement('div');
+    var dt = document.createElement('dt');
+    var dd = document.createElement('dd');
+    dt.textContent = dtText;
+    dd.textContent = ddText;
+    row.appendChild(dt);
+    row.appendChild(dd);
+    successSummary.appendChild(row);
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearError();
+    var name = nameInput.value.trim();
+    var phoneDigits = phoneInput.value.replace(/[^0-9]/g, '');
+    var area = areaInput.value.trim();
+    var memo = memoInput.value.trim();
+    var bad = null;
+
+    if (!name) { bad = { el: nameInput, msg: '성함을 입력해 주세요.' }; }
+    else if (phoneDigits.length < 9 || phoneDigits.length > 11) { bad = { el: phoneInput, msg: '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)' }; }
+    else if (!agreeInput.checked) { bad = { el: agreeInput, msg: '개인정보 수집·이용에 동의해 주세요.' }; }
+
+    if (bad) {
+      bad.el.setAttribute('aria-invalid', 'true');
+      showError(bad.msg);
+      bad.el.focus();
+      return;
+    }
+
+    var t = TABS[activeTab];
+    successTitle.textContent = name + '님, 접수가 완료되었습니다.';
+    successDesc.textContent = '[' + t.label + '] 내용을 확인한 뒤 공인중개사가 연락드립니다. 급한 문의는 010-2666-8249로 전화 주세요.';
+    successSummary.innerHTML = '';
+    addSummaryRow('접수 유형', t.label);
+    addSummaryRow('성함', name);
+    addSummaryRow('연락처', phoneInput.value.trim());
+    if (area) addSummaryRow(t.areaLabel, area);
+    if (memo) addSummaryRow('상세 내용', memo);
+
+    form.hidden = true;
+    successPanel.hidden = false;
+    successTitle.focus({ preventScroll: true });
+  });
+  resetFormBtn.addEventListener('click', function () {
+    form.reset();
+    clearError();
+    applyTab(activeTab);
+    successPanel.hidden = true;
+    form.hidden = false;
+    nameInput.focus();
+  });
+})();
+</script>
+</body>
+</html>
