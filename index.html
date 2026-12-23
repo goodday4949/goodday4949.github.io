@@ -227,6 +227,9 @@
   .calc-total span{font-size:15px;font-weight:700;color:var(--slate-300)}
   .calc-total strong{font-size:clamp(20px, 2vw, 24px);font-weight:800;color:var(--amber-400);font-variant-numeric:tabular-nums;white-space:nowrap}
   .calc-note{margin-top:18px;font-size:13px;line-height:1.65;color:var(--slate-400);position:relative}
+  .calc-more{margin-top:20px}
+  .calc-more-btn{white-space:normal;text-align:left;line-height:1.35;padding:12px 20px;gap:10px}
+  .calc-more-btn .ic{flex:none}
 
   /* Consult */
   .consult-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px;align-items:start}
@@ -338,6 +341,7 @@
     .calc-input,.calc-result,.form-card,.contact-card{padding:22px 20px}
     .calc-row{flex-direction:column;align-items:flex-start;gap:6px}
     .calc-total{flex-wrap:wrap}
+    .calc-more-btn{width:100%}
     .form-grid{grid-template-columns:minmax(0,1fr);gap:0}
     .brand-logo{width:60px}
     .brand-text strong{font-size:15px}
@@ -621,8 +625,11 @@
               <span>합계</span>
               <strong id="totalOut">약 2,405만 원</strong>
             </div>
-            <p class="calc-note">참고용 간이 계산입니다. 실제 중개보수는 협의 요율에 따라, 취득세는 주택 수·규제지역·전용면적·감면 여부에 따라 달라질 수 있습니다. 주거용 오피스텔은 주택으로 보아 세율이 달라질 수 있습니다.</p>
+            <p class="calc-note">참고용 간이 계산입니다. 실제 중개보수는 협의 요율에 따라, 취득세는 주택 수·규제지역·전용면적·감면 여부에 따라 달라질 수 있습니다. 오피스텔 유상취득세는 주거·업무용 모두 4.6% 단일이며, 주거용 오피스텔은 이후 다른 주택 취득 시 주택 수에 포함될 수 있습니다.</p>
           </div>
+        </div>
+        <div class="calc-more">
+          <a class="btn btn-outline calc-more-btn" href="/calc/">상세 계산기 열기 (다주택·생애최초·스트레스 DSR) <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"></use></svg></a>
         </div>
       </div>
     </div>
