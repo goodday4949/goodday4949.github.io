@@ -59,6 +59,19 @@
     ctaText: "자세히 보기" // 텍스트 카드 모드 버튼 문구
   };
 
+  // Pro 유료 플랜·기능 안내 슬롯 (기본 OFF → enabled:false 이면 아무것도 보이지 않습니다)
+  //   수익화 확장 예: 다기기 동기화·팀 공유 대장·자동 알림 등 유료 플랜을 열 때
+  //   enabled: true 로 바꾸고 badge·title·description·features·ctaLabel·url 만 채우면 하단에 안내 카드가 나타납니다.
+  var PRO_PLAN_CONFIG = {
+    enabled: false,
+    badge: "Pro",
+    title: "굿데이 중개노트 Pro",
+    description: "여러 기기 동기화·팀 공유 대장·자동 D-3 알림 등 유료 기능을 준비 중입니다.",
+    features: [],
+    ctaLabel: "출시 알림 받기",
+    url: ""
+  };
+
   /* ------------------------------------------------------------------------
      2. 상수 / 상태
      ------------------------------------------------------------------------ */
@@ -1337,6 +1350,26 @@
       "</div></aside>";
   }
 
+  // Pro 유료 플랜 안내 슬롯 렌더 (PRO_PLAN_CONFIG.enabled === true 일 때만)
+  function renderProPlan() {
+    var el = $("pro-plan");
+    if (!el) return;
+    var c = PRO_PLAN_CONFIG || {};
+    if (!c.enabled) { el.innerHTML = ""; el.hidden = true; return; }
+    var feats = (c.features && c.features.length)
+      ? '<ul class="pro-features">' + c.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>"
+      : "";
+    var link = (c.url && c.url.trim())
+      ? '<a class="btn-primary" href="' + esc(c.url.trim()) + '" target="_blank" rel="noopener" data-track="click_pro_plan">' + esc(c.ctaLabel || "자세히 보기") + " ↗</a>"
+      : "";
+    el.hidden = false;
+    el.innerHTML = '<aside class="card pad pro-card" aria-label="Pro 플랜 안내">' +
+      '<div class="pro-copy"><span class="eyebrow">' + esc(c.badge || "Pro") + "</span>" +
+        "<h3>" + esc(c.title || "Pro 플랜") + "</h3>" +
+        (c.description ? "<p>" + esc(c.description) + "</p>" : "") + feats +
+      "</div>" + link + "</aside>";
+  }
+
   /* ------------------------------------------------------------------------
      15. 전체 렌더 / 이벤트 연결 / 초기화
      ------------------------------------------------------------------------ */
@@ -1375,16 +1408,32 @@
     $("link-calc-tab").setAttribute("data-track", "click_calc");
 
     // 상단 도구
+    //   모바일(≤600px)에서는 '데이터·공유' 버튼으로 백업/복원/CSV/공유 묶음을 펼친다. PC에서는 항상 1줄로 펼쳐져 있음.
+    var dataToggle = $("data-toggle");
+    var toolbarEl = document.querySelector(".toolbar");
+    function setDataMenu(open) {
+      if (!dataToggle || !toolbarEl) return;
+      toolbarEl.classList.toggle("expanded", !!open);
+      dataToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    if (dataToggle) {
+      dataToggle.addEventListener("click", function () {
+        setDataMenu(!toolbarEl.classList.contains("expanded"));
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && toolbarEl && toolbarEl.classList.contains("expanded")) setDataMenu(false);
+    });
     $("btn-sample").addEventListener("click", loadSample);
-    $("btn-backup").addEventListener("click", backupJson);
-    $("btn-csv").addEventListener("click", exportCsv);
+    $("btn-backup").addEventListener("click", function () { backupJson(); setDataMenu(false); });
+    $("btn-csv").addEventListener("click", function () { exportCsv(); setDataMenu(false); });
     $("file-restore").addEventListener("change", function (e) {
       var f = e.target.files && e.target.files[0];
       restoreJson(f);
       e.target.value = "";
     });
     document.querySelectorAll("[data-share]").forEach(function (btn) {
-      btn.addEventListener("click", function () { onShare(btn.getAttribute("data-share")); });
+      btn.addEventListener("click", function () { onShare(btn.getAttribute("data-share")); setDataMenu(false); });
     });
 
     // 브리핑
@@ -1562,10 +1611,11 @@
     initAnalytics();
     renderPromo();
     renderAdSlot();
+    renderProPlan();
     applyUiStateToInputs();
     var hash = (location.hash || "").replace("#", "");
     setTab(["brief", "d3", "ledger", "writer"].indexOf(hash) >= 0 ? hash : "brief", { updateHash: false });
-    if (!hasAnyData() && !$("save-state").textContent) $("save-state").textContent = "아직 저장된 데이터 없음";
+    if (!hasAnyData() && !$("save-state").textContent) $("save-state").textContent = "저장된 데이터 없음";
     renderAll();
     document.documentElement.setAttribute("data-ready", "1");
   }
