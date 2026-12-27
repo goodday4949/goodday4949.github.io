@@ -76,6 +76,7 @@
      2. 상수 / 상태
      ------------------------------------------------------------------------ */
   var STORAGE_KEY = "goodday-desk-state-v1";
+  var THEME_KEY = "gd_desk_theme";
   var PLATFORMS = ["네이버", "직방", "당근", "블로그"];
   var LISTING_STATUSES = ["접수", "광고중", "계약완료", "광고삭제완료"];
   var STATUS_TONE = { "접수": "neutral", "광고중": "accent", "계약완료": "warn", "광고삭제완료": "calm" };
@@ -280,6 +281,54 @@
     var name = el.getAttribute("data-track");
     if (name) trackEvent(name, { href: el.getAttribute("href") || "" });
   });
+
+  /* ------------------------------------------------------------------------
+     5-1. 테마 (라이트 / 다크)
+     - 저장값 localStorage["gd_desk_theme"] 우선, 없으면 기기 설정(prefers-color-scheme)
+     - <head> 인라인 스크립트가 첫 페인트 전에 html[data-theme] 설정(FOUC 방지)
+     ------------------------------------------------------------------------ */
+  function storedTheme() {
+    try {
+      var t = localStorage.getItem(THEME_KEY);
+      return (t === "light" || t === "dark") ? t : null;
+    } catch (e) { return null; }
+  }
+  function systemTheme() {
+    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  function currentTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    return (t === "light" || t === "dark") ? t : systemTheme();
+  }
+  function applyTheme(theme) {
+    var t = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    var meta = $("meta-theme-color");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#0F1115" : "#F6F7F9");
+    var btn = $("theme-toggle");
+    if (btn) {
+      btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+      btn.setAttribute("title", t === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+    }
+  }
+  function initTheme() {
+    applyTheme(currentTheme());
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onSystemChange = function () { if (!storedTheme()) applyTheme(systemTheme()); };
+      if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+      else if (mq.addListener) mq.addListener(onSystemChange);
+    }
+    var btn = $("theme-toggle");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        var next = currentTheme() === "dark" ? "light" : "dark";
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* noop */ }
+        applyTheme(next);
+        trackEvent("toggle_theme", { theme: next });
+      });
+    }
+  }
 
   /* ------------------------------------------------------------------------
      6. 토스트 / 확인 모달
@@ -1606,6 +1655,7 @@
   }
 
   function init() {
+    initTheme();
     state = loadState();
     bindEvents();
     initAnalytics();

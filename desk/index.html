@@ -7,8 +7,7 @@
 <title>굿데이 중개노트 | 무료 중개 실무 도구 — 거래완료 광고 삭제 D-3·문구 3초 생성</title>
 <meta name="description" content="거래완료 매물 광고 삭제 D-3 관리, 매물·손님 대장, 손님 안내 문자·블로그·당근 홍보·광고 삭제 요청 문구 3초 생성까지. 가입 없이 서버 전송 0건, 내 브라우저에만 저장되는 공인중개사 한상우(eXp Korea)의 무료 중개 실무 웹툴.">
 <link rel="canonical" href="https://goodday4949.github.io/desk/">
-<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F7F9" id="meta-theme-color">
 
 <!-- Open Graph / 공유 미리보기 -->
 <meta property="og:type" content="website">
@@ -104,6 +103,10 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310233D'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='800' fill='%23fff' text-anchor='middle'%3EGD%3C/text%3E%3C/svg%3E">
+<!-- 테마 초기값(FOUC 방지): 저장값(gd_desk_theme) 우선 → 없으면 기기 설정 -->
+<script>
+(function(){var t=null;try{t=localStorage.getItem("gd_desk_theme");}catch(e){}if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.getElementById("meta-theme-color");if(m)m.setAttribute("content",t==="dark"?"#0F1115":"#F6F7F9");})();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -120,7 +123,13 @@
         <span>공인중개사 한상우 · eXp Korea</span>
       </div>
     </div>
-    <a class="home-link" href="https://goodday4949.github.io/" target="_blank" rel="noopener"><span class="home-long">goodday4949 </span>홈 ↗</a>
+    <div class="topbar-actions">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="테마 전환" aria-pressed="true" title="라이트 모드로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a class="home-link" href="https://goodday4949.github.io/" target="_blank" rel="noopener"><span class="home-long">goodday4949 </span>홈 ↗</a>
+    </div>
   </header>
 
   <!-- 히어로: 헤드라인 + 1줄 신뢰 표기 + 컴팩트 툴바 -->

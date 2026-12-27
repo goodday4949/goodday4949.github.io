@@ -5,6 +5,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   --ground: #F6F7F9;
   --card: #FFFFFF;
   --fill: #F3F4F6;
@@ -33,33 +34,33 @@
   --radius-sm: 10px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #0F1115;
-    --card: #171A21;
-    --fill: #1D212A;
-    --line: #262B36;
-    --line-strong: #343B4A;
-    --text: #F3F4F6;
-    --quiet: #9CA3AF;
-    --faint: #7B8494;
-    --key: #3B82F6;
-    --on-key: #FFFFFF;
-    --key-hover: #5B96F8;
-    --accent: #6AA6FF;
-    --accent-soft: rgba(59, 130, 246, .16);
-    --good: #4ADE80;
-    --good-soft: rgba(74, 222, 128, .12);
-    --warn: #FBBF24;
-    --warn-soft: rgba(251, 191, 36, .12);
-    --danger: #FB923C;
-    --danger-soft: rgba(251, 146, 60, .14);
-    --over: #F87171;
-    --over-soft: rgba(248, 113, 113, .14);
-    --neutral: #9CA3AF;
-    --neutral-soft: rgba(255, 255, 255, .07);
-    --shadow: none;
-  }
+/* 다크 모드: html[data-theme="dark"] (초기값은 <head> 인라인 스크립트가 설정, 라이트는 기본 :root) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0F1115;
+  --card: #171A21;
+  --fill: #1D212A;
+  --line: #262B36;
+  --line-strong: #343B4A;
+  --text: #F3F4F6;
+  --quiet: #9CA3AF;
+  --faint: #7B8494;
+  --key: #3B82F6;
+  --on-key: #FFFFFF;
+  --key-hover: #5B96F8;
+  --accent: #6AA6FF;
+  --accent-soft: rgba(59, 130, 246, .16);
+  --good: #4ADE80;
+  --good-soft: rgba(74, 222, 128, .12);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, .12);
+  --danger: #FB923C;
+  --danger-soft: rgba(251, 146, 60, .14);
+  --over: #F87171;
+  --over-soft: rgba(248, 113, 113, .14);
+  --neutral: #9CA3AF;
+  --neutral-soft: rgba(255, 255, 255, .07);
+  --shadow: none;
 }
 
 * { box-sizing: border-box; }
@@ -77,6 +78,7 @@ body {
   word-break: keep-all;
   overflow-wrap: break-word;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s ease-out, color .18s ease-out;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -114,6 +116,19 @@ a[href^="tel:"] { white-space: nowrap; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.22; }
 .brand-text strong { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
 .brand-text span { display: none; font-size: 11.5px; color: var(--quiet); white-space: nowrap; }
+.topbar-actions { flex: none; display: flex; align-items: center; gap: 6px; }
+.theme-toggle {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 34px; padding: 0; border-radius: 9px;
+  background: var(--card); border: 1px solid var(--line); color: var(--quiet);
+  transition: color .15s ease-out, border-color .15s ease-out, transform .12s ease-out;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); }
+.theme-toggle:active { transform: scale(.96); }
+.theme-toggle svg { display: block; }
+.theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .home-link {
   flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 12px;
   font-size: 12.5px; font-weight: 600; color: var(--quiet); text-decoration: none; white-space: nowrap;
