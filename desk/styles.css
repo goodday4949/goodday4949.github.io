@@ -113,6 +113,7 @@ a[href^="tel:"] { white-space: nowrap; }
   flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
   background: var(--key); color: #FFFFFF; font-weight: 800; font-size: 11.5px; letter-spacing: .02em;
 }
+.brand-mark svg { display: block; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.22; }
 .brand-text strong { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
 .brand-text span { display: none; font-size: 11.5px; color: var(--quiet); white-space: nowrap; }
@@ -381,6 +382,33 @@ details.legal[open] summary::before { content: "－"; }
 .ledger-form.editing { outline: 2px solid var(--accent); outline-offset: -2px; }
 .form-banner { grid-column: 1 / -1; margin: 0; font-size: 13px; font-weight: 700; color: var(--accent); }
 
+/* ---------- 문자 붙여넣기 자동 채우기 (접이식) ---------- */
+.paste-box { margin: 0 0 10px; border-radius: 12px; border: 1px dashed var(--line-strong); background: var(--fill); }
+.paste-box summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  padding: 10px 12px; font-size: 13px; font-weight: 700; color: var(--quiet);
+}
+.paste-box summary::-webkit-details-marker { display: none; }
+.paste-box summary::before { content: "＋"; font-weight: 800; color: var(--accent); }
+.paste-box[open] summary::before { content: "－"; }
+.paste-box[open] { background: var(--card); border-style: solid; }
+.paste-tag {
+  font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft);
+  border-radius: 999px; padding: 1px 7px;
+}
+.paste-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.paste-body textarea {
+  width: 100%; min-height: 66px; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--fill); color: var(--text); font-size: 14px; font-weight: 500; line-height: 1.55; outline: none; resize: vertical;
+}
+.paste-body textarea::placeholder { color: var(--faint); font-weight: 400; }
+.paste-body textarea:focus { border-color: var(--key); box-shadow: 0 0 0 2px var(--key); }
+.paste-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.paste-actions .btn { min-height: 34px; }
+.paste-result { font-size: 12.5px; font-weight: 500; color: var(--quiet); line-height: 1.5; min-width: 0; }
+.paste-result.ok { color: var(--good); font-weight: 600; }
+.paste-result.warn { color: var(--warn); font-weight: 600; }
+
 .filters { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
 .filter-chip {
   min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
@@ -411,6 +439,7 @@ details.legal[open] summary::before { content: "－"; }
 .writer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 12px; align-items: start; }
 .writer-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .writer-form .span-2 { grid-column: 1 / -1; }
+.writer-form .paste-box { grid-column: 1 / -1; margin-bottom: 0; }
 .writer-form .form-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .writer-out { position: sticky; top: 66px; display: flex; flex-direction: column; gap: 10px; }
 .out-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: var(--fill); }
@@ -443,6 +472,50 @@ details.legal[open] summary::before { content: "－"; }
 .switch-row input:checked + .switch::after { transform: translateX(16px); }
 .switch-row input:focus-visible + .switch { outline: 2px solid var(--key); outline-offset: 2px; }
 .writer-out .hint { margin-top: -4px; }
+
+/* ---------- 표시광고법 주의 표현 경고 배지 ---------- */
+.ad-warn {
+  margin: 0; display: flex; align-items: flex-start; gap: 7px; padding: 8px 10px; border-radius: 10px;
+  background: var(--warn-soft); color: var(--warn); font-size: 12.5px; font-weight: 600; line-height: 1.5;
+  border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+}
+.ad-warn-tag {
+  flex: none; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+  background: var(--warn); color: var(--card); margin-top: 1px; letter-spacing: .01em;
+}
+.ad-warn strong { font-weight: 800; }
+
+/* ---------- CP사 매물 특징·설명 패널 ---------- */
+.cp-panel { display: flex; flex-direction: column; gap: 9px; }
+.cp-panel .empty { text-align: left; line-height: 1.65; }
+.cp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
+.cp-head h3 { margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; }
+.cp-features { display: flex; flex-direction: column; gap: 7px; }
+.cp-feature {
+  border-radius: 10px; background: var(--fill); border: 1px solid var(--line); padding: 9px 11px 8px;
+  display: flex; flex-direction: column; gap: 5px; min-width: 0;
+}
+.cp-feature-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cp-style { font-size: 12px; font-weight: 700; color: var(--accent); }
+.cp-feature-text {
+  margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.cp-feature-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cp-feature-foot .hint { font-size: 11.5px; margin: 0; }
+.cp-count { font-size: 12px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+.cp-count.over { color: var(--danger); font-weight: 800; }
+.cp-desc-block {
+  border-radius: 10px; background: var(--fill); border: 1px solid var(--line); padding: 9px 11px 8px;
+  display: flex; flex-direction: column; gap: 7px; min-width: 0;
+}
+.cp-desc-text {
+  margin: 0; max-height: 420px; overflow: auto; padding: 11px 12px; border-radius: 9px; background: var(--card);
+  border: 1px solid var(--line); font-family: inherit; font-size: 13.5px; line-height: 1.72; font-weight: 400;
+  white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; color: var(--text);
+}
+.cp-desc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cp-desc-foot .hint { font-size: 11.5px; margin: 0; }
 
 /* ---------- 퍼널: 슬림 3줄 리스트 ---------- */
 .funnel { margin-top: 34px; }
@@ -603,8 +676,11 @@ details.legal[open] summary::before { content: "－"; }
   .card-head input[type="search"] { flex: 1 1 100%; }
   .d3-name { min-width: 0; flex-basis: 100%; order: 3; }
   .d3-foot { margin-left: auto; }
-  .out-tab { font-size: 12.5px; }
+  .out-tab { font-size: 12px; padding: 4px 3px; }
   .out-text { min-height: 220px; padding: 12px; font-size: 13.5px; }
+  .cp-feature-text { font-size: 13.5px; }
+  .cp-desc-text { font-size: 13px; padding: 10px; }
+  .cp-feature-foot .hint, .cp-desc-foot .hint { display: none; }
   .funnel { margin-top: 28px; }
   .funnel-card { padding: 10px 12px; }
   .funnel-card .eyebrow { display: none; }

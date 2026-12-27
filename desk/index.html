@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>굿데이 중개노트 | 무료 중개 실무 도구 — 거래완료 광고 삭제 D-3·문구 3초 생성</title>
-<meta name="description" content="거래완료 매물 광고 삭제 D-3 관리, 매물·손님 대장, 손님 안내 문자·블로그·당근 홍보·광고 삭제 요청 문구 3초 생성까지. 가입 없이 서버 전송 0건, 내 브라우저에만 저장되는 공인중개사 한상우(eXp Korea)의 무료 중개 실무 웹툴.">
+<meta name="description" content="거래완료 매물 광고 삭제 D-3 관리, 매물·손님 대장, 손님 안내 문자·블로그·당근 홍보·광고 삭제 요청·CP사 프로그램용 매물 특징·매물 설명 3초 생성까지. 문자 붙여넣기 자동 입력, 캘린더(.ics) 알림 저장. 가입 없이 서버 전송 0건, 내 브라우저에만 저장되는 공인중개사 한상우(eXp Korea)의 무료 중개 실무 웹툴.">
 <link rel="canonical" href="https://goodday4949.github.io/desk/">
 <meta name="theme-color" content="#F6F7F9" id="meta-theme-color">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="중개노트">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="중개노트">
 
 <!-- Open Graph / 공유 미리보기 -->
 <meta property="og:type" content="website">
@@ -36,7 +43,7 @@
       "name": "굿데이 중개노트",
       "alternateName": "거래완료 광고 삭제 D-3 관리·매물 문구 3초 생성기",
       "url": "https://goodday4949.github.io/desk/",
-      "description": "거래완료 매물 광고 삭제 3일 기한(D-3) 관리, 매물·손님 대장, 손님 안내 문자·블로그·당근 홍보 초안·광고 삭제 요청 문자 3종 자동 생성기를 제공하는 무료 웹툴. 가입 없이 모든 데이터가 사용자 브라우저에만 저장됩니다.",
+      "description": "거래완료 매물 광고 삭제 3일 기한(D-3) 관리, 매물·손님 대장, 손님 안내 문자·블로그·당근 홍보 초안·광고 삭제 요청 문자·CP사 프로그램용 매물 특징 3종과 매물 설명 자동 생성기를 제공하는 무료 웹툴. 가입 없이 모든 데이터가 사용자 브라우저에만 저장됩니다.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "browserRequirements": "HTML5와 JavaScript(localStorage)를 지원하는 웹 브라우저",
@@ -51,7 +58,10 @@
         "광고 D-3 관리 — 국토교통부고시 제2026-345호 기준 계약 체결 통보일부터 3일 삭제 마감 계산, D-3·D-2·D-1·기한 초과 신호등 배지, 플랫폼별 삭제 체크",
         "오늘의 브리핑 — 임박 광고 삭제 경고, 오늘 연락·일정, 원클릭 다음 행동 체크리스트",
         "매물·손님 대장 — 상태 관리·검색·필터·메모·다음 연락일, JSON 백업·복원·CSV 내보내기",
-        "문구 3초 생성기 — 손님 안내 문자, 네이버 블로그·당근 홍보 초안, 거래완료 광고 삭제 요청 문자"
+        "문구 3초 생성기 — 손님 안내 문자, 네이버 블로그·당근 홍보 초안, 거래완료 광고 삭제 요청 문자",
+        "CP사 매물 특징·매물 설명 생성기 — 40자 기준 매물 특징 3가지(실거주 강조형·조건·입지 강조형·깔끔 요약형)와 5단 구성 매물 설명, 표시광고법 주의 표현 자동 경고",
+        "문자·카톡 붙여넣기 자동 입력 — 거래유형·금액·면적·층수·특징을 브라우저 안에서 규칙 기반으로 추출",
+        "광고 삭제 마감 캘린더(.ics) 저장 — D-1·당일 오전 9시 알림 포함"
       ],
       "isPartOf": {
         "@type": "WebSite",
@@ -94,7 +104,7 @@
           "name": "만들어지는 문구는 어떻게 복사하고 어디에 쓸 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "매물 정보를 입력하면 손님 안내 문자, 네이버 블로그·당근 홍보 초안, 거래완료 광고 삭제 요청 문자 3종이 만들어지고 원클릭으로 복사할 수 있습니다. 문구 끝에 무료 툴 링크를 붙이는 선택형 꼬리표는 기본이 꺼져 있습니다."
+            "text": "매물 정보를 입력하면 손님 안내 문자, 네이버 블로그·당근 홍보 초안, 거래완료 광고 삭제 요청 문자, CP사 프로그램용 매물 특징 3가지와 매물 설명이 만들어지고 원클릭으로 복사할 수 있습니다. 문구 끝에 무료 툴 링크를 붙이는 선택형 꼬리표는 기본이 꺼져 있습니다."
           }
         }
       ]
@@ -102,7 +112,7 @@
   ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310233D'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='800' fill='%23fff' text-anchor='middle'%3EGD%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='5.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.6 30.1 32 11.2l22.4 18.9'/%3E%3Cpath d='M15.7 26.4v25.3h32.6V26.4'/%3E%3Cpath d='M24.5 38.1l5.7 5.7 10.3-11.1'/%3E%3C/g%3E%3C/svg%3E">
 <!-- 테마 초기값(FOUC 방지): 저장값(gd_desk_theme) 우선 → 없으면 기기 설정 -->
 <script>
 (function(){var t=null;try{t=localStorage.getItem("gd_desk_theme");}catch(e){}if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.getElementById("meta-theme-color");if(m)m.setAttribute("content",t==="dark"?"#0F1115":"#F6F7F9");})();
@@ -117,7 +127,7 @@
   <!-- 상단 앱바 (1줄) -->
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">GD</span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.6 11.3 12 4.2l8.4 7.1"/><path d="M5.9 9.9v9.5h12.2V9.9"/><path d="M9.2 14.3l2.15 2.15 3.85-4.15"/></svg></span>
       <div class="brand-text">
         <strong>굿데이 중개노트</strong>
         <span>공인중개사 한상우 · eXp Korea</span>
@@ -259,6 +269,17 @@
             <input type="search" id="listing-search" placeholder="매물명·지역·메모 검색" aria-label="매물 검색">
           </div>
 
+          <details class="paste-box" id="listing-paste">
+            <summary>문자 붙여넣어 자동 채우기 <span class="paste-tag">로컬 자동 추출</span></summary>
+            <div class="paste-body">
+              <textarea id="paste-ledger-text" rows="3" placeholder="예: 별내동 쌍용예가 34평(84㎡) 12층 남향 매매 7억 8천 올수리 역세권 즉시입주 010-1234-5678" aria-label="매물 문자 붙여넣기"></textarea>
+              <div class="paste-actions">
+                <button type="button" class="btn small" id="paste-ledger-apply">자동 채우기</button>
+                <span class="paste-result" id="paste-ledger-result" aria-live="polite"></span>
+              </div>
+            </div>
+          </details>
+
           <form class="ledger-form" id="listing-form" novalidate>
             <p class="form-banner" id="listing-form-banner" hidden></p>
             <div class="field span-2">
@@ -363,12 +384,22 @@
       <div class="section-head">
         <div>
           <h2>문구 3초 생성기</h2>
-          <p>매물 정보만 넣으면 3종 문구가 바로 만들어집니다.</p>
+          <p>매물 정보만 넣으면 손님 안내 문자·홍보·삭제 요청·CP사 매물 특징·설명이 바로 만들어집니다.</p>
         </div>
       </div>
 
       <div class="writer-grid">
         <form class="card pad writer-form" id="writer-form" autocomplete="off">
+          <details class="paste-box" id="writer-paste">
+            <summary>문자 붙여넣어 자동 채우기 <span class="paste-tag">로컬 자동 추출</span></summary>
+            <div class="paste-body">
+              <textarea id="paste-writer-text" rows="3" placeholder="예: 다산동 오피스텔 보증금 3000/월 95 8층" aria-label="매물 문자 붙여넣기"></textarea>
+              <div class="paste-actions">
+                <button type="button" class="btn small" id="paste-writer-apply">자동 채우기</button>
+                <span class="paste-result" id="paste-writer-result" aria-live="polite"></span>
+              </div>
+            </div>
+          </details>
           <div class="field">
             <label for="w-name">매물명 *</label>
             <input type="text" id="w-name" data-w="name" maxlength="80" placeholder="예: 별내동 ○○아파트 84㎡">
@@ -395,12 +426,21 @@
             <input type="text" id="w-area" data-w="area" maxlength="40" placeholder="예: 전용 84㎡">
           </div>
           <div class="field">
+            <label for="w-floor">층수·향 <span style="font-weight:500;color:var(--faint)">(선택)</span></label>
+            <input type="text" id="w-floor" data-w="floor" maxlength="30" placeholder="예: 12층 남향">
+          </div>
+          <div class="field">
             <label for="w-customer">손님 호칭 <span style="font-weight:500;color:var(--faint)">(선택)</span></label>
             <input type="text" id="w-customer" data-w="customer" maxlength="30" placeholder="예: 김○○">
+          </div>
+          <div class="field">
+            <label for="w-extra">입주·주차·옵션 <span style="font-weight:500;color:var(--faint)">(선택)</span></label>
+            <input type="text" id="w-extra" data-w="extra" maxlength="60" placeholder="예: 즉시 입주, 지하주차 1대, 에어컨">
           </div>
           <div class="field span-2">
             <label for="w-points">강점·포인트 <span style="font-weight:500;color:var(--faint)">(쉼표로 구분)</span></label>
             <textarea id="w-points" data-w="points" maxlength="300" placeholder="예: 남향, 즉시 입주 가능, 도보 5분, 올수리"></textarea>
+            <p class="ad-warn" id="w-points-warn" hidden></p>
           </div>
           <div class="field span-2">
             <label for="w-contact">담당·연락처 <span style="font-weight:500;color:var(--faint)">(비우면 서명 생략)</span></label>
@@ -411,7 +451,7 @@
             <input type="text" id="w-platform" data-w="platform" maxlength="50" placeholder="예: 네이버부동산 · 직방">
           </div>
           <div class="form-foot">
-            <span class="hint">입력하는 즉시 3종 문구가 바뀝니다.</span>
+            <span class="hint">입력하는 즉시 결과 문구가 바뀝니다.</span>
             <button type="button" class="btn small" id="writer-clear">입력 비우기</button>
           </div>
         </form>
@@ -421,8 +461,11 @@
             <button type="button" class="out-tab" role="tab" id="out-tab-sms" data-out="sms" aria-selected="true" aria-controls="writer-text">손님 안내 문자</button>
             <button type="button" class="out-tab" role="tab" id="out-tab-promo" data-out="promo" aria-selected="false" aria-controls="writer-text">블로그·당근 홍보</button>
             <button type="button" class="out-tab" role="tab" id="out-tab-remove" data-out="remove" aria-selected="false" aria-controls="writer-text">광고 삭제 요청</button>
+            <button type="button" class="out-tab" role="tab" id="out-tab-cp" data-out="cp" aria-selected="false" aria-controls="cp-out">CP사 특징·설명</button>
           </div>
+          <p class="ad-warn" id="writer-ad-warn" hidden></p>
           <pre class="out-text" id="writer-text" tabindex="0" aria-live="polite"></pre>
+          <div class="cp-panel" id="cp-out" hidden></div>
           <div class="out-meta">
             <span class="out-count" id="writer-count"></span>
             <button type="button" class="btn-primary" id="writer-copy">📋 이 문구 복사</button>
@@ -432,7 +475,7 @@
             <span class="switch" aria-hidden="true"></span>
             <span>문구 끝에 무료 툴 링크 붙이기</span>
           </label>
-          <p class="hint">기본 꺼짐 · 켜면 문구 끝에 링크 한 줄이 붙습니다.</p>
+          <p class="hint writer-footer-hint">기본 꺼짐 · 켜면 문구 끝에 링크 한 줄이 붙습니다.</p>
         </div>
       </div>
     </section>

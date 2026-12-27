@@ -144,7 +144,7 @@
      4. 상태 저장 / 복원
      ------------------------------------------------------------------------ */
   function defaultWriter() {
-    return { name: "", type: "매매", region: "", price: "", area: "", points: "", customer: "", contact: "", platform: "" };
+    return { name: "", type: "매매", region: "", price: "", area: "", floor: "", points: "", customer: "", extra: "", contact: "", platform: "" };
   }
   function defaultState() {
     return {
@@ -220,7 +220,7 @@
         s.ui.writer = w;
       }
       s.ui.writerFooter = !!ui.writerFooter;
-      s.ui.writerTab = ["sms", "promo", "remove"].indexOf(ui.writerTab) >= 0 ? ui.writerTab : "sms";
+      s.ui.writerTab = ["sms", "promo", "remove", "cp"].indexOf(ui.writerTab) >= 0 ? ui.writerTab : "sms";
       s.ui.listingFilter = ui.listingFilter || "전체";
       s.ui.clientFilter = ui.clientFilter || "전체";
       s.ui.listingSearch = String(ui.listingSearch || "");
@@ -465,6 +465,7 @@
           '<h3 class="d3-name">' + esc(item.name) + "</h3>" +
           '<div class="d3-foot">' +
             '<span class="pf-progress" data-progress>' + esc(d3ProgressText(item)) + "</span>" +
+            (st.complete ? "" : '<button type="button" class="btn small" data-act="d3-ics" aria-label="' + esc(item.name) + ' 광고 삭제 마감을 캘린더에 저장">캘린더</button>') +
             '<button type="button" class="btn small danger" data-act="d3-del" aria-label="' + esc(item.name) + ' D-3 일정 삭제">삭제</button>' +
           "</div>" +
         "</div>" +
@@ -482,6 +483,96 @@
         if (a.info.complete !== b.info.complete) return a.info.complete ? 1 : -1;
         return a.info.diff - b.info.diff;
       });
+  }
+
+  /* ------------------------------------------------------------------------
+     8-1. 광고 D-3 마감 캘린더(.ics) 파일 저장
+     - 마감일 오전 9:00(KST) = 같은 날짜 00:00Z (UTC 표기로 모든 캘린더 앱 호환)
+     - VALARM 2개: 전날 09:00(KST) -P1D · 당일 09:00(KST) PT0M
+     ------------------------------------------------------------------------ */
+  function utf8Octets(ch) {
+    var c = ch.codePointAt(0);
+    if (c < 0x80) return 1;
+    if (c < 0x800) return 2;
+    if (c < 0x10000) return 3;
+    return 4;
+  }
+  function icsEscapeText(s) {
+    return String(s == null ? "" : s)
+      .replace(/\\/g, "\\\\")
+      .replace(/\r?\n/g, "\\n")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,");
+  }
+  function icsFold(line) {
+    // RFC 5545: 한 줄 75옥텟 이하, 연결 줄은 공백 1칸으로 시작. UTF-8 글자 중간은 자르지 않는다.
+    var chars = Array.from(String(line));
+    var out = [];
+    var cur = "", bytes = 0;
+    for (var i = 0; i < chars.length; i++) {
+      var b = utf8Octets(chars[i]);
+      if (bytes + b > 75 && cur) {
+        out.push(cur);
+        cur = " ";
+        bytes = 1;
+      }
+      cur += chars[i];
+      bytes += b;
+    }
+    out.push(cur);
+    return out.join("\r\n");
+  }
+  function icsStampUtc(d) {
+    d = d || new Date();
+    return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + "T" +
+      pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + "Z";
+  }
+  function buildD3Ics(item) {
+    var st = d3Status(item);
+    var ymdCompact = st.deadline.replace(/-/g, "");
+    var pending = pendingPlatforms(item);
+    var descLines = [
+      "통보일: " + fmtFullWithDay(item.notifiedAt),
+      "삭제 마감일: " + fmtFullWithDay(st.deadline) + " 오전 9:00 (" + (st.complete ? "삭제 완료" : st.badge) + " 기준)",
+      "미삭제 플랫폼: " + pending.join(", "),
+      "근거: 국토교통부고시 제2026-345호 제5조제2항제5호 — 계약 체결 사실을 통보받은 날부터 3일 이내 표시·광고 삭제",
+      "실무 안전선: 계약이 끝나면 당일 바로 광고를 내리는 것이 가장 안전합니다.",
+      "굿데이 중개노트: " + CONFIG.DESK_URL
+    ];
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Goodday Junggae Note//Desk//KO",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:goodday-desk-d3-" + String(item.id).replace(/[^A-Za-z0-9_-]/g, "") + "@goodday4949.github.io",
+      "DTSTAMP:" + icsStampUtc(new Date()),
+      "DTSTART:" + ymdCompact + "T000000Z",
+      "DTEND:" + ymdCompact + "T003000Z",
+      "SUMMARY:" + icsEscapeText("[광고 삭제 마감] " + item.name),
+      "DESCRIPTION:" + icsEscapeText(descLines.join("\n")),
+      "URL:" + CONFIG.DESK_URL,
+      "BEGIN:VALARM",
+      "TRIGGER:-P1D",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:" + icsEscapeText("내일이 광고 삭제 마감일입니다 · " + item.name),
+      "END:VALARM",
+      "BEGIN:VALARM",
+      "TRIGGER:PT0M",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:" + icsEscapeText("오늘 오전 9시 광고 삭제 마감 · " + item.name),
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ];
+    return { filename: "goodday-desk-d3-" + ymdCompact + ".ics", content: lines.map(icsFold).join("\r\n") + "\r\n", deadline: st.deadline };
+  }
+  function downloadD3Ics(item) {
+    var ics = buildD3Ics(item);
+    download(ics.filename, ics.content, "text/calendar;charset=utf-8");
+    trackEvent("download_d3_ics", { deadline: ics.deadline });
+    return ics;
   }
 
   /* ------------------------------------------------------------------------
@@ -702,6 +793,15 @@
   }
 
   function onD3ListClick(e) {
+    var icsBtn = e.target.closest ? e.target.closest('[data-act="d3-ics"]') : null;
+    if (icsBtn) {
+      var icsCard = icsBtn.closest(".d3-item");
+      var icsItem = state.d3.find(function (d) { return d.id === icsCard.getAttribute("data-id"); });
+      if (!icsItem) return;
+      downloadD3Ics(icsItem);
+      toast("캘린더 파일(.ics)을 내려받았습니다. 열어서 저장하면 전날·당일 오전 9시 알림이 잡힙니다.");
+      return;
+    }
     var btn = e.target.closest ? e.target.closest('[data-act="d3-del"]') : null;
     if (!btn) return;
     var card = btn.closest(".d3-item");
@@ -1072,6 +1172,162 @@
 
     return { empty: false, sms: sms, promo: promo, remove: remove };
   }
+  /* ------------------------------------------------------------------------
+     12-1. CP사 「매물 특징」·「매물 설명」 생성 + 표시광고법 주의 표현 경고
+     - 100% 브라우저 로컬 규칙 기반(서버 전송·AI 없음)
+     - 매물 특징: CP사 입력칸 기준 40자, 3가지 성향으로 추천
+     ------------------------------------------------------------------------ */
+  var CP_FEATURE_MAX = 40;
+  var AD_CONCERN_WORDS = ["최저가", "최고급", "무조건", "100%", "확실한 수익", "원금 보장", "무위험", "보장", "대박", "급등", "역대급", "절대"];
+  function findAdConcerns(text) {
+    var lower = String(text || "").toLowerCase();
+    var found = [];
+    AD_CONCERN_WORDS.forEach(function (w) {
+      if (lower.indexOf(w.toLowerCase()) >= 0) found.push(w);
+    });
+    // "원금 보장"이 잡히면 그 안에 포함된 "보장" 같은 짧은 단어는 따로 표시하지 않음
+    return found.filter(function (w) {
+      return !found.some(function (o) { return o !== w && o.length > w.length && o.toLowerCase().indexOf(w.toLowerCase()) >= 0; });
+    });
+  }
+  function shortAreaText(a) {
+    var s = String(a || "").trim();
+    if (!s) return "";
+    return s.replace(/m2|m²/gi, "㎡").replace(/^(전\s*용|공\s*급|계\s*약)\s*(면\s*적)?\s*/i, "").replace(/\s+/g, " ").trim();
+  }
+  function shortRegionText(r) {
+    var s = String(r || "").trim();
+    if (!s) return "";
+    var parts = s.split(/\s+/);
+    return parts[parts.length - 1];
+  }
+  function cpJoin(parts, max, sep) {
+    max = max || CP_FEATURE_MAX;
+    sep = sep == null ? " " : sep;
+    var out = "";
+    (parts || []).forEach(function (p) {
+      p = String(p == null ? "" : p).trim();
+      if (!p) return;
+      var next = out ? out + sep + p : p;
+      if (Array.from(next).length > max) return;
+      out = next;
+    });
+    return out;
+  }
+  function classifyCpPoint(p) {
+    var s = String(p || "").trim();
+    if (!s) return "other";
+    if (/(역세권|초역세권|도보|차량\s*\d|버스|학군|학세권|학교|초등|중학교|고등학교|공원|마트|백화점|병원|대로|IC|고속|터미널|상권|학원|신도시|개발|호재)/.test(s) || /역$/.test(s)) return "loc";
+    if (/(남향|남동향|남서향|동향|서향|북향|채광|조망|올수리|올\s*수리|확장|신축|리모델링|에어컨|조용|구조|방\s*\d|욕실|베란다|테라스|복층|주거)/.test(s)) return "res";
+    if (/(즉시|입주|협의|주차|반려|애견|대출|특약)/.test(s)) return "move";
+    return "other";
+  }
+  function buildCpContent(w) {
+    var name = String(w.name || "").trim();
+    if (!name) return { empty: true, features: [], desc: "" };
+    var type = w.type || "매매";
+    var region = String(w.region || "").trim();
+    var price = String(w.price || "").trim();
+    var areaFull = String(w.area || "").trim();
+    var area = shortAreaText(w.area);
+    var floor = String(w.floor || "").trim();
+    var extra = String(w.extra || "").trim();
+    var contact = String(w.contact || "").trim();
+    var points = splitPoints(w.points);
+    var buckets = { loc: [], res: [], move: [], other: [] };
+    points.forEach(function (p) { buckets[classifyCpPoint(p)].push(p); });
+    var locPts = buckets.loc, resPts = buckets.res, movePts = buckets.move, otherPts = buckets.other;
+    var locShort = shortRegionText(region);
+    var typePrice = price ? [type, price].join(" ") : "";
+    var hasDetail = !!(area || floor || price || points.length || region || extra);
+    // 층·향에 이미 들어 있는 표현("12층 남향"과 "남향")은 중복으로 넣지 않음
+    var pointsText = points.filter(function (p) { return !(floor && floor.indexOf(p) >= 0); });
+    var textBuckets = { loc: [], res: [], move: [], other: [] };
+    pointsText.forEach(function (p) { textBuckets[classifyCpPoint(p)].push(p); });
+    var tLoc = textBuckets.loc, tRes = textBuckets.res, tMove = textBuckets.move, tOther = textBuckets.other;
+
+    // 1) 실거주 강조형: 층·향·면적 → 내부/컨디션 → 입주 → 입지 → 실거주 추천
+    var a = hasDetail ? cpJoin([floor, area].concat(tRes, tMove, tLoc, tOther, ["실거주 추천"])) : "";
+    if (!a || a === "실거주 추천") {
+      var altA = cpJoin([name, "실거주 추천"]);
+      a = (altA && altA !== "실거주 추천") ? altA : name;
+    }
+
+    // 2) 조건·입지 강조형: 지역 → 입지 → 거래·가격 → 입주 조건 → 기타 → 층·면적
+    var b = cpJoin([locShort].concat(tLoc, [typePrice], tMove, tOther, tRes, [floor, area]));
+    if (!b) b = hasDetail ? cpJoin([locShort, typePrice, area, floor]) : name;
+    if (!b) b = name;
+
+    // 3) 깔끔 요약형: 거래·가격 · 면적 · 층·향 · 포인트
+    var c = cpJoin([typePrice, area, floor].concat(pointsText.slice(0, 3)), CP_FEATURE_MAX, " · ");
+    if (!c) c = name;
+
+    var features = [
+      { key: "resident", label: "실거주 강조형", hint: "층·향·컨디션을 앞에 둔 실거주용", text: a },
+      { key: "location", label: "조건·입지 강조형", hint: "지역·입지·가격·입주 조건 중심", text: b },
+      { key: "summary", label: "깔끔 요약형", hint: "거래·가격·면적·층을 한 줄 요약", text: c }
+    ];
+
+    // 매물 설명 — 깔끔한 5단 구성
+    var L = [];
+    L.push("■ 핵심 요약");
+    L.push("· 매물: " + name + (region ? " (" + region + ")" : ""));
+    L.push("· 거래: " + type + (price ? " " + price : ""));
+    if (areaFull || floor) L.push("· 면적·층: " + [areaFull || area, floor].filter(Boolean).join(" · "));
+    if (points.length) L.push("· 주요 특징: " + points.join(", "));
+    L.push("");
+    L.push("■ 위치·교통");
+    L.push("· 위치: " + (region || "현장 확인 후 안내드립니다."));
+    L.push("· 교통·생활: " + (locPts.length ? locPts.join(", ") + " — 실제 이동 거리와 소요 시간은 현장 기준으로 확인해 드립니다." : "대중교통과 주요 생활 시설 접근성은 현장 확인 후 안내드립니다."));
+    L.push("");
+    L.push("■ 내부 상태·옵션");
+    L.push("· 상태·특징: " + (resPts.length ? resPts.join(", ") : "수리·확장 등 현재 상태는 현장 확인 후 안내드립니다."));
+    L.push("· 옵션·주차: " + (extra ? extra : (movePts.length ? movePts.join(", ") : "기본 옵션과 주차 가능 여부는 소유자·임대인 확인 후 안내드립니다.")));
+    L.push("");
+    L.push("■ 입주·거래 조건");
+    L.push("· 거래 유형: " + type + (price ? " / " + price : ""));
+    L.push("· 입주: " + (movePts.length ? movePts.join(", ") : "입주 가능일은 협의 가능합니다."));
+    L.push("· 계약·중개보수: 계약 조건과 법정 중개보수 요율은 상담 시 안내드립니다.");
+    L.push("");
+    L.push("■ 확인 사항·안내");
+    L.push("· 기재된 정보는 소유자·임대인 제공 정보로, 사정에 따라 변경될 수 있습니다.");
+    L.push("· 현장 방문 시 실제 구조·수리 상태·시설을 직접 확인해 주세요.");
+    L.push("· 계약 전 등기부등본·건축물대장 등 권리관계 확인을 권장합니다.");
+    if (contact) { L.push(""); L.push("문의: " + contact); }
+
+    return { empty: false, features: features, desc: L.join("\n") };
+  }
+  function renderAdWarnEl(el, concerns) {
+    if (!el) return;
+    if (!concerns || !concerns.length) { el.hidden = true; el.innerHTML = ""; return; }
+    el.innerHTML = '<span class="ad-warn-tag">주의</span><span>감지된 표현: <strong>' + esc(concerns.join(", ")) + "</strong> — 객관적 사실·근거 있는 표현으로 다듬어 주세요.</span>";
+    el.hidden = false;
+  }
+  function cpOutHTML(cp) {
+    if (cp.empty) {
+      return '<div class="empty">매물명을 입력하면 CP사 프로그램에 붙여넣을 <strong>매물 특징 3가지</strong>와 <strong>매물 설명</strong>이 여기에 만들어집니다.<br>문자·카톡을 붙여넣어 자동으로 채워 보세요.</div>';
+    }
+    var featHtml = cp.features.map(function (f, i) {
+      var len = Array.from(f.text).length;
+      var over = len > CP_FEATURE_MAX;
+      return '<div class="cp-feature" data-cp-feature="' + i + '">' +
+          '<div class="cp-feature-top"><span class="cp-style">' + esc(f.label) + '</span>' +
+            '<span class="cp-count' + (over ? " over" : "") + '" data-cp-count="' + i + '"' + (over ? ' data-over="1"' : "") + '>' + len + "/" + CP_FEATURE_MAX + '자</span></div>' +
+          '<p class="cp-feature-text" data-cp-text="' + i + '">' + esc(f.text) + '</p>' +
+          '<div class="cp-feature-foot"><span class="hint">' + esc(f.hint) + '</span>' +
+            '<button type="button" class="btn small" data-copy-feature="' + i + '">복사</button></div>' +
+        '</div>';
+    }).join("");
+    var descChars = cp.desc.replace(/\n/g, "").length;
+    return '<div class="cp-head"><h3>CP사 「매물 특징」 3가지 추천</h3><span class="hint">40자 기준</span></div>' +
+      '<div class="cp-features">' + featHtml + '</div>' +
+      '<div class="cp-desc-block">' +
+        '<div class="cp-head"><h3>CP사 「매물 설명」</h3><span class="cp-style" id="cp-desc-count">' + descChars.toLocaleString("ko-KR") + '자</span></div>' +
+        '<pre class="cp-desc-text" id="cp-desc-text" tabindex="0" aria-live="polite">' + esc(cp.desc) + '</pre>' +
+        '<div class="cp-desc-foot"><span class="hint">5단 구성 · 규칙 기반 로컬 생성</span><button type="button" class="btn small" id="cp-desc-copy">복사</button></div>' +
+      '</div>';
+  }
+
   function currentWriterText() {
     var w = readWriterForm();
     var msgs = buildMessages(w);
@@ -1082,21 +1338,57 @@
   }
   function renderWriterOut() {
     if (!state.ui.writer) state.ui.writer = defaultWriter();
-    var out = currentWriterText();
-    var textEl = $("writer-text");
-    textEl.textContent = out.text;
-    textEl.classList.toggle("placeholder", out.empty);
+    var w = readWriterForm();
+    var key = state.ui.writerTab || "sms";
+    if (["sms", "promo", "remove", "cp"].indexOf(key) < 0) key = "sms";
     document.querySelectorAll(".out-tab").forEach(function (btn) {
-      var on = btn.getAttribute("data-out") === out.key;
+      var on = btn.getAttribute("data-out") === key;
       btn.setAttribute("aria-selected", on ? "true" : "false");
     });
-    var chars = out.text.replace(/\n/g, "").length;
-    var bytes = eucKrBytes(out.text);
-    var countEl = $("writer-count");
-    if (out.empty) countEl.textContent = "매물명을 입력해 주세요";
-    else if (out.key === "promo") countEl.textContent = chars.toLocaleString("ko-KR") + "자 (공백 제외) · 추천 해시태그 포함";
-    else countEl.textContent = chars.toLocaleString("ko-KR") + "자 · 약 " + bytes.toLocaleString("ko-KR") + "바이트 · " + (bytes <= 90 ? "SMS 1건" : "LMS 발송");
-    $("writer-copy").disabled = out.empty;
+    var isCp = key === "cp";
+    var textEl = $("writer-text");
+    var cpEl = $("cp-out");
+    var outMeta = document.querySelector(".writer-out .out-meta");
+    var switchRow = document.querySelector(".writer-out .switch-row");
+    var footHint = document.querySelector(".writer-out .writer-footer-hint");
+    textEl.hidden = isCp;
+    outMeta.hidden = isCp;
+    if (switchRow) switchRow.hidden = isCp;
+    if (footHint) footHint.hidden = isCp;
+    cpEl.hidden = !isCp;
+
+    // 입력한 표현에서 표시광고법·허위과장 주의 표현을 먼저 검사
+    var inputConcerns = findAdConcerns([w.name, w.points, w.floor, w.extra].join(" "));
+    renderAdWarnEl($("w-points-warn"), inputConcerns);
+
+    var outConcerns = [];
+    if (isCp) {
+      var cp = buildCpContent(w);
+      cpEl.innerHTML = cpOutHTML(cp);
+      if (!cp.empty) {
+        var cpText = cp.features.map(function (f) { return f.text; }).join(" ") + " " + cp.desc;
+        outConcerns = findAdConcerns(cpText);
+      }
+    } else {
+      var msgs = buildMessages(w);
+      var text = msgs[key] || msgs.sms;
+      if (!msgs.empty && state.ui.writerFooter) text += FOOTER_LINK;
+      textEl.textContent = text;
+      textEl.classList.toggle("placeholder", !!msgs.empty);
+      var chars = text.replace(/\n/g, "").length;
+      var bytes = eucKrBytes(text);
+      var countEl = $("writer-count");
+      if (msgs.empty) countEl.textContent = "매물명을 입력해 주세요";
+      else if (key === "promo") countEl.textContent = chars.toLocaleString("ko-KR") + "자 (공백 제외) · 추천 해시태그 포함";
+      else countEl.textContent = chars.toLocaleString("ko-KR") + "자 · 약 " + bytes.toLocaleString("ko-KR") + "바이트 · " + (bytes <= 90 ? "SMS 1건" : "LMS 발송");
+      $("writer-copy").disabled = !!msgs.empty;
+      if (!msgs.empty) outConcerns = findAdConcerns(text);
+    }
+
+    // 입력·결과 어느 쪽에서든 감지되면 결과 아래에 경고 배지 표시
+    var merged = inputConcerns.slice();
+    outConcerns.forEach(function (x) { if (merged.indexOf(x) < 0) merged.push(x); });
+    renderAdWarnEl($("writer-ad-warn"), merged);
   }
   function onWriterInput() {
     state.ui.writer = readWriterForm();
@@ -1134,12 +1426,271 @@
       toast("문구를 복사했습니다. 붙여넣기만 하면 됩니다.");
     });
   }
+  function onCpOutClick(e) {
+    var featBtn = e.target.closest ? e.target.closest("[data-copy-feature]") : null;
+    var descBtn = e.target.closest ? e.target.closest("#cp-desc-copy") : null;
+    if (!featBtn && !descBtn) return;
+    var cp = buildCpContent(readWriterForm());
+    if (cp.empty) { toast("매물명을 먼저 입력해 주세요.", { link: false }); $("w-name").focus(); return; }
+    if (featBtn) {
+      var idx = Number(featBtn.getAttribute("data-copy-feature"));
+      var f = cp.features[idx];
+      if (!f) return;
+      var len = Array.from(f.text).length;
+      copyText(f.text).then(function (ok) {
+        if (!ok) { toast("복사가 막혔습니다. 문구를 길게 눌러 직접 복사해 주세요.", { link: false }); return; }
+        trackEvent("copy_template", { type: "cp_feature", index: idx, chars: len, over: len > CP_FEATURE_MAX });
+        if (len > CP_FEATURE_MAX) toast("매물 특징을 복사했습니다. 40자가 넘어 " + (len - CP_FEATURE_MAX) + "자 잘릴 수 있으니 짧게 다듬어 보세요.", { link: false });
+        else toast("매물 특징(" + f.label + ")을 복사했습니다. CP사 프로그램에 붙여넣으세요.");
+      });
+      return;
+    }
+    copyText(cp.desc).then(function (ok) {
+      if (!ok) { toast("복사가 막혔습니다. 문구 상자를 길게 눌러 직접 복사해 주세요.", { link: false }); return; }
+      trackEvent("copy_template", { type: "cp_desc", chars: cp.desc.length });
+      toast("매물 설명을 복사했습니다. CP사 프로그램에 붙여넣으세요.");
+    });
+  }
   function clearWriter() {
     state.ui.writer = defaultWriter();
     applyWriterForm(state.ui.writer);
     save();
     renderWriterOut();
     $("w-name").focus();
+  }
+
+  /* ------------------------------------------------------------------------
+     12-2. 문자·카톡 붙여넣기 → 자동 입력 (100% 로컬 규칙 기반 추출)
+     - 거래유형 · 금액 · 면적 · 층수/향 · 연락처 · 매물명/지역 · 특징 키워드
+     ------------------------------------------------------------------------ */
+  var PASTE_TYPES = { "매매": "매매", "전세": "전세", "월세": "월세", "반전세": "월세", "상가": "상가·상업용", "상업용": "상가·상업용", "상가·상업용": "상가·상업용" };
+  var PASTE_DIRECTION = /^(남향|남동향|남서향|동향|서향|북향|북동향|북서향)$/;
+  var PASTE_FLOOR = /^(초고층|고층|중층|저층)$/;
+
+  function parseAmountMan(s) {
+    s = String(s || "").replace(/만원/g, "만").replace(/원/g, "").replace(/[,\s]/g, "");
+    if (!s) return null;
+    var total = 0, matched = false;
+    var eok = s.match(/(\d+(?:\.\d+)?)억/g);
+    if (eok) {
+      eok.forEach(function (x) { total += parseFloat(x) * 10000; });
+      matched = true;
+      s = s.replace(/\d+(?:\.\d+)?억/g, "");
+    }
+    var cheon = s.match(/(\d+(?:\.\d+)?)천/);
+    if (cheon) { total += parseFloat(cheon[1]) * 1000; matched = true; s = s.replace(cheon[0], ""); }
+    var man = s.match(/(\d+(?:\.\d+)?)만/);
+    if (man) { total += parseFloat(man[1]); matched = true; s = s.replace(man[0], ""); }
+    var rest = s.match(/\d+(?:\.\d+)?/);
+    if (rest) {
+      if (!matched) { total += parseFloat(rest[0]); matched = true; }
+      else total += parseFloat(rest[0]); // "5억5000"의 꼬리 숫자 → 만원 단위
+    }
+    return matched ? Math.round(total) : null;
+  }
+  function fmtMan(n) {
+    n = Math.round(n);
+    if (!isFinite(n) || n <= 0) return "";
+    var eok = Math.floor(n / 10000);
+    var man = n % 10000;
+    var out = "";
+    if (eok > 0) out += eok + "억";
+    if (man > 0) out += (out ? " " : "") + man.toLocaleString("ko-KR") + "만";
+    return out;
+  }
+  function normalizePastedPrice(tokens) {
+    var raw = tokens.join(" ").trim();
+    var joined = raw.replace(/\s+/g, "");
+    // 월세: 보증금 3000/월 95 · 3000/100 · 월세 500/30 · 보증금 3000 월 95
+    var m = joined.match(/^(?:월세|보증금|보)?(\d[\d,.]*(?:억|만|천)?)[\/·](?:월)?(\d[\d,.]*(?:억|만|천)?)(?:만)?$/);
+    if (!m) m = joined.match(/^(?:보증금|보)?(\d[\d,.]*(?:억|만|천)?)월(\d[\d,.]*(?:억|만|천)?)(?:만)?$/);
+    if (m) {
+      var dep = parseAmountMan(m[1]);
+      var mon = parseAmountMan(m[2]);
+      if (dep != null && mon != null) {
+        var depTxt = dep >= 10000 ? fmtMan(dep) : dep.toLocaleString("ko-KR");
+        return { text: "보증금 " + depTxt + " / 월 " + mon.toLocaleString("ko-KR"), kind: "monthly" };
+      }
+    }
+    var m3 = joined.match(/^(?:월세|월)(\d[\d,.]*)(?:만)?$/);
+    if (m3) return { text: "월 " + Number(m3[1].replace(/,/g, "")).toLocaleString("ko-KR"), kind: "monthly" };
+    var cleaned = joined.replace(/^(?:매매가|전세가|매매|전세|가격)/, "").replace(/^(?:보증금|보)/, "");
+    var amt = parseAmountMan(cleaned);
+    if (amt != null) return { text: fmtMan(amt), kind: "amount" };
+    return { text: raw.replace(/\s+/g, " "), kind: "" };
+  }
+  function isPastePriceStart(tok) { return /^(?:보증금|보|월세|월|매매가|전세가|가격)$/.test(tok); }
+  function isPastePriceToken(tok) {
+    if (/^\d[\d,.]*(?:억|만|천)(?:\d[\d,.]*(?:억|만|천)?)?(?:원|만원)?$/.test(tok)) return true;
+    if (/^(?:보증금|보|월세|월)?\d[\d,.]*[\/·](?:월)?\d[\d,.]*(?:만)?$/.test(tok)) return true;
+    if (/^\d[\d,.]*\/(?:월)?$/.test(tok)) return true;
+    if (/^(?:월|보증금|보|월세)\d[\d,.]*$/.test(tok)) return true;
+    return false;
+  }
+  function parseListingText(text) {
+    var raw = String(text || "").replace(/\u00a0/g, " ").trim();
+    var res = { name: "", region: "", type: "", price: "", area: "", floor: "", points: [], phone: "", kind: "" };
+    if (!raw) return res;
+
+    // 연락처는 먼저 분리해 보존
+    var phoneM = raw.match(/(01[016789])[-.\s]?(\d{3,4})[-.\s]?(\d{4})/);
+    if (phoneM) {
+      res.phone = phoneM[1] + "-" + phoneM[2] + "-" + phoneM[3];
+      raw = raw.replace(phoneM[0], " ");
+    }
+    var tokens = raw.split(/[\s,]+/).map(function (t) { return t.replace(/^[·•\-]+|[·•\-]+$/g, "").trim(); }).filter(Boolean);
+    var nameTokens = [], featureTokens = [], areaParts = [], floorParts = [], dirParts = [], priceTokens = [];
+    var inPrice = false, nameLocked = false;
+
+    function closePrice() {
+      if (!priceTokens.length) { inPrice = false; return; }
+      var norm = normalizePastedPrice(priceTokens);
+      if (norm.text) { res.price = norm.text; res.kind = norm.kind; }
+      priceTokens = [];
+      inPrice = false;
+    }
+
+    tokens.forEach(function (tok) {
+      // 면적: 34평(84㎡) · 84.96㎡ · 59m2
+      var areaMatches = tok.match(/\d{2,3}(?:\.\d+)?\s*(?:평|㎡|m2|m²)/gi);
+      if (areaMatches) {
+        areaMatches.forEach(function (a) {
+          var norm = a.replace(/\s+/g, "").replace(/m2|m²/gi, "㎡");
+          if (areaParts.indexOf(norm) < 0) areaParts.push(norm);
+        });
+        closePrice(); nameLocked = true; return;
+      }
+      // 층수·향
+      var fl = tok.match(/^(\d{1,3})\s*층$/);
+      if (fl) { var ftxt = fl[1] + "층"; if (floorParts.indexOf(ftxt) < 0) floorParts.push(ftxt); closePrice(); nameLocked = true; return; }
+      if (PASTE_FLOOR.test(tok)) { if (floorParts.indexOf(tok) < 0) floorParts.push(tok); closePrice(); nameLocked = true; return; }
+      if (PASTE_DIRECTION.test(tok)) { if (dirParts.indexOf(tok) < 0) dirParts.push(tok); closePrice(); nameLocked = true; return; }
+      // 거래 유형
+      if (PASTE_TYPES[tok]) {
+        res.type = PASTE_TYPES[tok];
+        if (inPrice) closePrice();
+        nameLocked = true;
+        return;
+      }
+      // 금액
+      if (inPrice) {
+        if (isPastePriceToken(tok) || /^\d[\d,.]*$/.test(tok)) { priceTokens.push(tok); return; }
+        closePrice();
+      }
+      if (isPastePriceStart(tok) || isPastePriceToken(tok)) {
+        if (priceTokens.length) closePrice();
+        priceTokens.push(tok);
+        inPrice = true;
+        nameLocked = true;
+        return;
+      }
+      // 앞부분 → 매물명, 주소가 이후 → 특징
+      if (!nameLocked) nameTokens.push(tok);
+      else if (featureTokens.indexOf(tok) < 0) featureTokens.push(tok);
+    });
+    closePrice();
+
+    if (!res.type && res.kind === "monthly") res.type = "월세";
+
+    // 매물명 안에서 지역(시/군/구/읍/면/동/리) 앞부분 추출
+    var regionRe = /^[가-힣]{2,}(?:시|군|구|읍|면|동|리)$/;
+    var regionToks = [];
+    for (var i = 0; i < nameTokens.length; i++) {
+      var nt = nameTokens[i];
+      if (regionRe.test(nt) && !/도시$/.test(nt)) {
+        regionToks.push(nt);
+        if (!/시$/.test(nt)) break;
+      } else break;
+    }
+    if (!regionToks.length) {
+      nameTokens.some(function (nt) { if (regionRe.test(nt) && !/도시$/.test(nt)) { regionToks.push(nt); return true; } return false; });
+    }
+    res.region = regionToks.join(" ");
+    res.name = nameTokens.join(" ");
+
+    // 면적 표기: 평과 ㎡가 함께 있으면 "34평 (84㎡)"
+    if (areaParts.length) {
+      var pyeong = areaParts.filter(function (x) { return /평$/.test(x); });
+      var meter = areaParts.filter(function (x) { return /㎡$/.test(x); });
+      res.area = (pyeong.length && meter.length) ? (pyeong[0] + " (" + meter[0] + ")") : areaParts.join(" ");
+    }
+    res.floor = floorParts.concat(dirParts).join(" ");
+
+    // 특징 토큰 다듬기 (도보 5분 · 즉시 입주 · 시스템 에어컨 등 묶어 주기)
+    var merged = [];
+    for (var k = 0; k < featureTokens.length; k++) {
+      var cur = featureTokens[k], nx = featureTokens[k + 1];
+      if (nx && /^(도보|차량|버스)$/.test(cur) && /^\d+\s*(분|시간)/.test(nx)) { merged.push(cur + " " + nx); k++; continue; }
+      if (nx && /^(즉시|입주)$/.test(cur) && /^(입주|협의)$/.test(nx)) { merged.push(cur === "즉시" ? "즉시입주" : cur + " " + nx); k++; continue; }
+      if (nx && /^(시스템|올)$/.test(cur) && /^(에어컨|수리)$/.test(nx)) { merged.push(cur + nx); k++; continue; }
+      merged.push(cur);
+    }
+    res.points = merged;
+    return res;
+  }
+  function pasteSummaryText(labels, tail) {
+    if (!labels.length) return "";
+    return labels.join("·") + " " + labels.length + "개 항목을 채웠어요" + (tail ? ". " + tail : "");
+  }
+  function applyPasteToLedger() {
+    var ta = $("paste-ledger-text");
+    var raw = ta ? ta.value : "";
+    var resEl = $("paste-ledger-result");
+    if (!raw.trim()) {
+      if (resEl) { resEl.className = "paste-result warn"; resEl.textContent = "붙여넣은 문자가 비어 있습니다."; }
+      toast("붙여넣은 문자가 비어 있습니다.", { link: false }); return;
+    }
+    var r = parseListingText(raw);
+    var filled = [], memos = [];
+    if (r.name) { $("l-name").value = r.name; filled.push("매물명"); }
+    if (r.region) { $("l-region").value = r.region; filled.push("지역"); }
+    if (r.type && ["매매", "전세", "월세", "상가·상업용"].indexOf(r.type) >= 0) { $("l-type").value = r.type; filled.push("거래유형"); }
+    if (r.price) { $("l-price").value = r.price; filled.push("금액"); }
+    if (r.area) { memos.push("면적 " + r.area); filled.push("면적"); }
+    if (r.floor) { memos.push(r.floor); filled.push("층수"); }
+    if (r.points.length) { memos.push(r.points.join(", ")); filled.push("특징"); }
+    if (r.phone) { memos.push("연락처 " + r.phone); filled.push("연락처"); }
+    if (memos.length) $("l-memo").value = memos.join(" · ").slice(0, 200);
+    if (!filled.length) {
+      var fail = "추출한 항목이 없어요. 거래유형·금액·면적이 들어간 문장을 붙여넣어 보세요.";
+      if (resEl) { resEl.className = "paste-result warn"; resEl.textContent = fail; }
+      toast(fail, { link: false }); return;
+    }
+    var summary = pasteSummaryText(filled, "수정 후 저장하세요");
+    if (resEl) { resEl.className = "paste-result ok"; resEl.textContent = summary + (r.phone ? " (연락처는 메모에 보관)" : ""); }
+    trackEvent("smart_paste", { target: "ledger", count: filled.length });
+    toast(summary);
+  }
+  function applyPasteToWriter() {
+    var ta = $("paste-writer-text");
+    var raw = ta ? ta.value : "";
+    var resEl = $("paste-writer-result");
+    if (!raw.trim()) {
+      if (resEl) { resEl.className = "paste-result warn"; resEl.textContent = "붙여넣은 문자가 비어 있습니다."; }
+      toast("붙여넣은 문자가 비어 있습니다.", { link: false }); return;
+    }
+    var r = parseListingText(raw);
+    var filled = [];
+    if (r.name) { $("w-name").value = r.name; filled.push("매물명"); }
+    if (r.region) { $("w-region").value = r.region; filled.push("지역"); }
+    if (r.type && WRITER_TYPES.indexOf(r.type) >= 0) { $("w-type").value = r.type; filled.push("거래유형"); }
+    if (r.price) { $("w-price").value = r.price; filled.push("금액"); }
+    if (r.area) { $("w-area").value = r.area; filled.push("면적"); }
+    if (r.floor) { $("w-floor").value = r.floor; filled.push("층수"); }
+    if (r.points.length) { $("w-points").value = r.points.join(", "); filled.push("특징"); }
+    if (!filled.length) {
+      var fail = "추출한 항목이 없어요. 거래유형·금액·면적이 들어간 문장을 붙여넣어 보세요.";
+      if (resEl) { resEl.className = "paste-result warn"; resEl.textContent = fail; }
+      toast(fail, { link: false }); return;
+    }
+    onWriterInput(); // 상태 저장 + 결과 즉시 갱신
+    var summary = pasteSummaryText(filled, "수정 후 저장하세요");
+    if (resEl) {
+      resEl.className = "paste-result ok";
+      resEl.textContent = summary + (r.phone ? " · 감지된 연락처 " + r.phone + "는 담당 연락처와 섞이지 않게 입력칸에 넣지 않았어요" : "");
+    }
+    trackEvent("smart_paste", { target: "writer", count: filled.length });
+    toast(summary);
   }
 
   /* ------------------------------------------------------------------------
@@ -1172,7 +1723,8 @@
     ].map(function (x) { x.id = uid(); x.createdAt = new Date().toISOString(); return x; });
     s.ui.writer = {
       name: "별내동 ○○아파트 84㎡", type: "매매", region: "남양주시 별내동", price: "8억 5,000만",
-      area: "전용 84㎡", points: "남향, 즉시 입주 가능, 도보 5분, 올수리", customer: "김○○",
+      area: "전용 84㎡", floor: "12층 남향", points: "남향, 즉시 입주 가능, 도보 5분, 올수리", customer: "김○○",
+      extra: "즉시 입주, 지하주차 1대, 시스템에어컨",
       contact: "공인중개사 한상우 · 010-2666-8249", platform: "네이버부동산 · 직방"
     };
     return s;
@@ -1610,10 +2162,21 @@
 
     // 문구 생성기
     $("writer-form").addEventListener("input", onWriterInput);
-    $("writer-form").addEventListener("change", onWriterInput);
+    // 입력 중 다시 그리기 직후 포커스를 옮기면 blur→change가 한 번 더 올라오는데,
+    // 값이 그대로면 다시 렌더하지 않는다(바로 누른 복사 버튼이 교체되어 클릭을 놓치는 것 방지)
+    $("writer-form").addEventListener("change", function () {
+      var w = readWriterForm();
+      var cur = state.ui.writer || {};
+      var same = Object.keys(w).every(function (k) { return String(w[k]) === String(cur[k] == null ? "" : cur[k]); });
+      if (same) return;
+      onWriterInput();
+    });
     $("writer-form").addEventListener("submit", function (e) { e.preventDefault(); });
     $("writer-clear").addEventListener("click", clearWriter);
     $("writer-copy").addEventListener("click", onWriterCopy);
+    $("cp-out").addEventListener("click", onCpOutClick);
+    $("paste-ledger-apply").addEventListener("click", applyPasteToLedger);
+    $("paste-writer-apply").addEventListener("click", applyPasteToWriter);
     $("writer-footer").addEventListener("change", function () {
       state.ui.writerFooter = $("writer-footer").checked;
       save();
